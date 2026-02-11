@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bomberman</title>
+    <style>
+        h1 { text-align: center; }
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(15, 32px);
+            margin: 0 auto;          
+            width: fit-content; 
+        }
+        .cell {
+            width: 32px;
+            height: 32px;
+        }
+        .wall  { background-color: #555; }
+        .box   { background-color: #a0522d; }
+        .floor { background-color: #90EE90; }
+</style>
+</head>
+
+<body>
+    <h1>Bomberman</h1>
+        <div id="grid"></div>
+
+    <!-- Socket.io serves this file automatically when the server runs -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+            const socket = io();
+
+            socket.on('GAME_STATE', (data) => {
+            const gridDiv = document.getElementById('grid');
+            gridDiv.innerHTML = '';
+
+            data.grid.forEach((row) => {
+                row.forEach((tile) => {
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+
+                if (tile === 1) cell.classList.add('wall');
+                else if (tile === 2) cell.classList.add('box');
+                else cell.classList.add('floor');
+
+                gridDiv.appendChild(cell);
+                });
+            });
+            });
+    </script>
+</body>
+
+</html>
