@@ -13,7 +13,7 @@ let gamePaused = false;       // Whether the game is currently paused
 
 //  Connection handler 
 socket.on('connect', () => {
-    
+
     // Reset name input for new connection
     document.getElementById('name-input-area').style.display = 'block';
     document.getElementById('name-input').disabled = false;
@@ -64,6 +64,7 @@ function gameLoop() {
             playerElements = {};
             initBoard();
             boardInitialized = true;
+            startGameMusic();
         }
 
         // Render the grid and player positions

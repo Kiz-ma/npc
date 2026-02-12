@@ -28,12 +28,17 @@ function explodeBomb(row, col, io) {
     // Send updated grid to all players
     emitGameState(io);
 
+    // Tell clients to play explosion sound
+    io.emit('EXPLOSION');
+
     // Check if any alive player is standing on fire
     for (const id in state.players) {
         const p = state.players[id];
         if (state.grid[p.row][p.col] === TILES.FIRE && p.alive) {
             p.alive = false;
             console.log('Player', p.number, 'was killed!');
+            // Tell clients to play death sound
+            io.emit('PLAYER_DIED', { name: p.name || 'Player ' + p.number });
         }
     }
 
@@ -52,7 +57,11 @@ function explodeBomb(row, col, io) {
     }
 
     // Clear fire after 0.5 seconds so it's visible briefly
-    setTimeout(() => {
+    setTimeout(function tryClear() {
+        if (state.gamePaused) {
+            setTimeout(tryClear, 100);
+            return;
+        }
         clearFire(state.grid);
         if (state.gameState !== 'over') {
             emitGameState(io);

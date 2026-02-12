@@ -213,17 +213,14 @@ io.on(EVENTS.CONNECT, (socket) => {
     // --- Play Again ---
     socket.on('PLAY_AGAIN', () => {
         if (state.gameState !== 'over') return;
+
         state.readyPlayers.add(socket.id);
         const total = Object.keys(state.players).length;
+        const readyCount = state.readyPlayers.size;
 
-        io.emit(EVENTS.LOBBY_UPDATE, { playAgain: state.readyPlayers.size, total: total });
+        io.emit(EVENTS.LOBBY_UPDATE, { playAgain: readyCount, total: total });
 
-        // All players ready to play again
-        if (state.readyPlayers.size >= total) {
-            state.readyPlayers.clear();
-            state.gameState = 'lobby';
-
-            // Reset players but keep their wins
+        if (readyCount >= total && total >= 2) {
             for (const id in state.players) {
                 const p = state.players[id];
                 p.alive = true;
@@ -233,12 +230,10 @@ io.on(EVENTS.CONNECT, (socket) => {
                 p.x = spawnPoints[p.number].col;
                 p.y = spawnPoints[p.number].row;
             }
-
-            // Generate a fresh random grid
             state.grid.length = 0;
             createGrid().forEach((row, i) => state.grid[i] = row);
-
-            io.emit(EVENTS.LOBBY_UPDATE, { players: total, needed: 2, ready: 0 });
+            state.gameState = 'lobby';
+            startCountdown(5, io);
         }
     });
 
@@ -256,7 +251,12 @@ io.on(EVENTS.CONNECT, (socket) => {
         // Bomb explodes after 3 seconds
         const bombRow = player.row;
         const bombCol = player.col;
-        setTimeout(() => {
+        
+        setTimeout(function tryExplode() {
+            if (state.gamePaused) {
+                setTimeout(tryExplode, 100); // Retry every 100ms while paused
+                return;
+            }
             player.hasBomb = false;
             explodeBomb(bombRow, bombCol, io);
         }, 3000);

@@ -20,16 +20,24 @@ socket.on('LOBBY_UPDATE', (data) => {
         if (data.players >= data.needed && !isReady && document.getElementById('name-input').disabled) {
             document.getElementById('start-btn').textContent = 'Start Game';
             document.getElementById('start-btn').disabled = false;
-            document.getElementById('start-btn').style.display = 'block';
+            document.getElementById('start-btn').style.display = 'inline-block';
         }
     }
 });
 
-// --- Start button ---
+// --- Start / Continue button ---
 document.getElementById('start-btn').addEventListener('click', () => {
-    socket.emit('START_GAME');
-    isReady = true;
-    document.getElementById('start-btn').style.display = 'none';
+    playSound('start');
+    if (document.getElementById('start-btn').textContent === 'Continue') {
+        socket.emit('PLAY_AGAIN');
+        document.getElementById('start-btn').style.display = 'none';
+        document.getElementById('leave-btn').style.display = 'none';
+        document.getElementById('lobby-status').textContent = 'Waiting for other players...';
+    } else {
+        socket.emit('START_GAME');
+        isReady = true;
+        document.getElementById('start-btn').style.display = 'none';
+    }       
 });
 
 // --- Start error (not all players have names yet) ---
@@ -48,6 +56,7 @@ document.getElementById('set-name-btn').addEventListener('click', () => {
         document.getElementById('set-name-btn').disabled = true;
         document.getElementById('set-name-btn').textContent = '✓ ' + name;
         document.getElementById('name-error').style.display = 'none';
+        startMenuMusic(); 
     }
 });
 
@@ -66,14 +75,15 @@ socket.on('GAME_OVER', (data) => {
     document.getElementById('game-board').style.display = 'none';
     document.getElementById('lobby').style.display = 'block';
     document.getElementById('spectate-msg').style.display = 'none';
+    stopGameMusic();
+    startMenuMusic();
 
-    // Reset client state for next round
+    // Reset client state
     isReady = false;
     boardInitialized = false;
     latestGameState = null;
 
-    // Hide buttons and name input (already have a name)
-    document.getElementById('start-btn').style.display = 'none';
+    // Hide name input (already have a name)
     document.getElementById('name-input-area').style.display = 'none';
 
     // Hide HUD and stop timer
@@ -83,20 +93,17 @@ socket.on('GAME_OVER', (data) => {
         timerInterval = null;
     }
 
-    // Auto-countdown to next round (5 seconds)
-    let countdown = 5;
+    // Show winner and action buttons
     document.getElementById('lobby-status').textContent =
-        data.winnerName + ' wins! 🏆 (' + data.wins + ' total wins) — Next round in ' + countdown + '...';
-
-    const restartTimer = setInterval(() => {
-        countdown--;
-        if (countdown > 0) {
-            document.getElementById('lobby-status').textContent =
-                data.winnerName + ' wins! 🏆 — Next round in ' + countdown + '...';
-        } else {
-            clearInterval(restartTimer);
-            socket.emit('PLAY_AGAIN');
-            document.getElementById('lobby-status').textContent = 'Starting next round...';
-        }
-    }, 1000);
+        data.winnerName + ' wins! 🏆 (' + data.wins + ' total wins)';
+    document.getElementById('start-btn').textContent = 'Continue';
+    document.getElementById('start-btn').disabled = false;
+    document.getElementById('start-btn').style.display = 'inline-block';
+    document.getElementById('leave-btn').style.display = 'inline-block';
+});
+// --- Leave button (back to main menu) ---
+document.getElementById('leave-btn').addEventListener('click', () => {
+    document.getElementById('leave-btn').style.display = 'none';
+    document.getElementById('start-btn').style.display = 'none';
+    location.reload(); // Reconnects with fresh state
 });
