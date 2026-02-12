@@ -1,6 +1,7 @@
 const GRID_WIDTH = 15;
 const GRID_HEIGHT = 15;
 const CELL_SIZE = 32;
+const PLAYER_COLORS = ['#4488FF', '#FF4444', '#44CC44', '#FFAA00'];
 
 const boardElement = document.getElementById('game-board');
 
@@ -52,6 +53,14 @@ function updateBoard(serverBoard) {
 }
 
 function updatePlayers(serverPlayers) {
+    // Remove players that are no longer in the server data
+    for (const id in playerElements) {
+        if (!serverPlayers[id]) {
+            playerElements[id].remove();
+            delete playerElements[id];
+        }
+    }
+
     for (const playerId in serverPlayers) {
         const serverPlayer = serverPlayers[playerId];
 
@@ -59,12 +68,12 @@ function updatePlayers(serverPlayers) {
             const playerDiv = document.createElement('div');
 
             playerDiv.className = `player ${playerId}`;
-
+            playerDiv.style.backgroundColor = PLAYER_COLORS[serverPlayer.number] || '#FFD700';
             playerDiv.style.position = 'absolute';
             playerDiv.style.width = `${CELL_SIZE}px`;
             playerDiv.style.height = `${CELL_SIZE}px`;
 
-            playerDiv.style.transition = 'transfrom 0.15s linear';
+            playerDiv.style.transition = 'transform 0.15s linear';
 
             boardElement.appendChild(playerDiv);
             playerElements[playerId] = playerDiv;
@@ -75,5 +84,6 @@ function updatePlayers(serverPlayers) {
         const pixelY = serverPlayer.y * CELL_SIZE;
 
         pElement.style.transform = `translate3d(${pixelX}px, ${pixelY}px, 0)`;
+        pElement.style.display = serverPlayer.alive ? 'block' : 'none';
     }
 }

@@ -37,7 +37,11 @@ document.addEventListener('keyup', (e) => {
 function sendInputToServer(key) {
     console.log(`Sending input to server: ${key}`);
 
-    if (typeof handleMockInput === 'function') {
-        handleMockInput(key);
+    if (typeof socket !== 'undefined') {
+        if (key === 'Space') {
+            socket.emit('PLACE_BOMB');
+        } else {
+            socket.emit('PLAYER_MOVE', { key: key });
+        }
     }
 }
