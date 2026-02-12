@@ -75,6 +75,21 @@ function updatePlayers(serverPlayers) {
 
             playerDiv.style.transition = 'transform 0.15s linear';
 
+            // Name label above the player
+            const nameLabel = document.createElement('span');
+            nameLabel.className = 'player-name';
+            nameLabel.textContent = serverPlayer.name || 'P' + serverPlayer.number;
+            nameLabel.style.position = 'absolute';
+            nameLabel.style.top = '-18px';
+            nameLabel.style.left = '50%';
+            nameLabel.style.transform = 'translateX(-50%)';
+            nameLabel.style.fontSize = '11px';
+            nameLabel.style.fontWeight = 'bold';
+            nameLabel.style.color = PLAYER_COLORS[serverPlayer.number];
+            nameLabel.style.whiteSpace = 'nowrap';
+            nameLabel.style.textShadow = '1px 1px 2px black';
+            playerDiv.appendChild(nameLabel);
+
             boardElement.appendChild(playerDiv);
             playerElements[playerId] = playerDiv;
         }
