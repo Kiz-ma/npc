@@ -56,16 +56,79 @@ function handleMockInput(key) {
         case 'KeyD':
             player.x += 1;
             break;
+        case 'Space':
+            placeBomb(player.x, player.y);
+            return;
         default:
             return;
     }
 
-    if (mockGameState.board[player.y][player.x] !== 0) {
+    if (mockGameState.board[player.y][player.x] !== 0 &&
+        mockGameState.board[player.y][player.x] !== 4
+    ) {
         player.x = oldX;
         player.y = oldY;
     } else {
         updatePlayers(mockGameState.players);
     }
+}
+
+function placeBomb(x, y) {
+    if (mockGameState.board[y][x] !== 0) return;
+
+    console.log('Placing bomb at', x, y);
+
+    mockGameState.board[y][x] = 3;
+    updateBoard(mockGameState.board);
+
+    setTimeout(() => {
+        explodeBomb(x, y);
+    }, 3000);
+}
+
+const BOMB_RANGE = 2;
+
+function explodeBomb(x, y) {
+    console.log('Exploding bomb at', x, y);
+
+    let fireCells = [{ x: x, y: y }];
+
+    const directions = [
+        { dx: 0, dy: -1 },
+        { dx: 0, dy: 1 },
+        { dx: -1, dy: 0 },
+        { dx: 1, dy: 0 }
+    ];
+
+    directions.forEach(dir => {
+        for (let i = 1; i <= BOMB_RANGE; i++) {
+            const calcX = x + (dir.dx * i);
+            const calcY = y + (dir.dy * i);
+
+            const cellValue = mockGameState.board[calcY][calcX];
+
+            if (cellValue === 1) break;
+            if (cellValue === 2) {
+                fireCells.push({ x: calcX, y: calcY });
+                break;
+            }
+
+            fireCells.push({ x: calcX, y: calcY });
+        }
+    });
+
+    fireCells.forEach(cell => {
+        mockGameState.board[cell.y][cell.x] = 4;
+    });
+
+    updateBoard(mockGameState.board);
+
+    setTimeout(() => {
+        fireCells.forEach(cell => {
+            mockGameState.board[cell.y][cell.x] = 0;
+        });
+        updateBoard(mockGameState.board);
+    }, 500);
 }
 
 startMockServer();
