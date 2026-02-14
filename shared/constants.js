@@ -7,7 +7,9 @@ module.exports = {
     WALL: 1,
     BOX: 2,
     BOMB: 3,
-    FIRE: 4
+    FIRE: 4,
+    POWERUP_BOMB_COUNT: 5,
+    POWERUP_BOMB_RANGE: 6
   },
   EVENTS: {
     CONNECT: 'connection',
@@ -18,6 +20,10 @@ module.exports = {
     GAME_STATE: 'GAME_STATE',
     GAME_OVER: 'GAME_OVER',
     START_GAME: 'START_GAME',
-    LOBBY_UPDATE: 'LOBBY_UPDATE'
+    LOBBY_UPDATE: 'LOBBY_UPDATE',
+    CREATE_LOBBY: 'CREATE_LOBBY',
+    JOIN_LOBBY: 'JOIN_LOBBY',
+    LOBBY_JOINED: 'LOBBY_JOINED',
+    LOBBY_ERROR: 'LOBBY_ERROR'
   }
 };

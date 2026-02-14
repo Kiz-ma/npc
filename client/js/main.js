@@ -19,7 +19,7 @@ socket.on('connect', () => {
     document.getElementById('name-input').disabled = false;
     document.getElementById('set-name-btn').disabled = false;
     document.getElementById('set-name-btn').textContent = 'Set Name';
-    
+
     console.log('Connected! ID:', socket.id);
     document.querySelector('h1').textContent = 'Bomberman';
 
@@ -34,7 +34,6 @@ socket.on('connect', () => {
     document.getElementById('start-btn').disabled = false;
 
     // Show lobby, hide game
-    document.getElementById('lobby').style.display = 'block';
     document.getElementById('game-board').style.display = 'none';
 });
 

@@ -1,0 +1,119 @@
+/* server/game.js */
+const { EVENTS } = require('../shared/constants');
+const { createGrid, spawnPoints } = require('./grid');
+
+class Game {
+    constructor(id, name, password) {
+        this.id = id;
+        this.roomName = name;
+        this.password = password;
+
+        this.players = {};
+        this.grid = createGrid();
+
+        this.gameState = 'lobby';
+        this.readyPlayers = new Set();
+        this.countdownTimer = null;
+
+        this.gamePaused = false;
+        this.pausedBy = null;
+        this.pauseTime = null;
+        this.gameStartTime = null;
+
+        this.playerWins = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    }
+
+    // Helper to format lobby data for clients
+    getLobbyData() {
+        const playerList = Object.values(this.players).map(p => ({
+            name: p.name,
+            number: p.number,
+            ready: this.readyPlayers.has(p.number)
+        }));
+
+        return {
+            players: playerList,
+            total: Object.keys(this.players).length,
+            needed: 2,
+            readyCount: this.readyPlayers.size,
+            countdown: this.lastCountdown
+        };
+    }
+
+    addPlayer(socket, name) {
+        const usedNumbers = Object.values(this.players).map(p => p.number);
+        let playerNumber = 0;
+        while (usedNumbers.includes(playerNumber)) playerNumber++;
+        if (playerNumber >= 4) return null;
+
+        const player = {
+            id: socket.id,
+            number: playerNumber,
+            name: name || `Player ${playerNumber + 1}`,
+            row: spawnPoints[playerNumber].row,
+            col: spawnPoints[playerNumber].col,
+            x: spawnPoints[playerNumber].col,
+            y: spawnPoints[playerNumber].row,
+            hasBomb: false,
+            activeBombs: 0,
+            maxBombs: 1,
+            bombRange: 2,
+            alive: true,
+            wins: this.playerWins[playerNumber] || 0
+        };
+
+        this.players[socket.id] = player;
+        socket.join(this.id);
+
+        return player;
+    }
+
+    removePlayer(socket) {
+        if (this.players[socket.id]) {
+            const p = this.players[socket.id];
+            delete this.players[socket.id];
+            this.readyPlayers.delete(p.number);
+            socket.leave(this.id);
+            return p;
+        }
+        return null;
+    }
+
+    emitGameState(io) {
+        io.to(this.id).emit(EVENTS.GAME_STATE, {
+            grid: this.grid,
+            players: this.players,
+            timer: this.gameStartTime ? Math.floor((Date.now() - this.gameStartTime) / 1000) : 0
+        });
+    }
+
+    startCountDown(seconds, io) {
+        if (this.countdownTimer) clearInterval(this.countdownTimer);
+        this.gameState = 'starting';
+        let countdown = seconds;
+
+        const broadcastUpdate = () => {
+            const data = this.getLobbyData();
+            data.countdown = countdown;
+            io.to(this.id).emit(EVENTS.LOBBY_UPDATE, data);
+        };
+
+        broadcastUpdate();
+
+        this.countdownTimer = setInterval(() => {
+            countdown--;
+            broadcastUpdate();
+
+            if (countdown <= 0) {
+                clearInterval(this.countdownTimer);
+                this.countdownTimer = null;
+                this.gameState = 'playing';
+                this.gameStartTime = Date.now();
+                console.log(`Game ${this.id} started!`);
+                this.emitGameState(io);
+            }
+        }, 1000);
+    }
+}
+
+module.exports = Game;

@@ -47,6 +47,8 @@ function updateBoard(serverBoard) {
             else if (serverValue === 2) cell.className = 'box';
             else if (serverValue === 3) cell.className = 'bomb';
             else if (serverValue === 4) cell.className = 'fire';
+            else if (serverValue === 5) cell.className = 'powerup-bomb';
+            else if (serverValue === 6) cell.className = 'powerup-range';
             else cell.className = 'floor';
         }
     }
