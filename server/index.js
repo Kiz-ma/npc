@@ -178,11 +178,14 @@ io.on(EVENTS.CONNECT, (socket) => {
 
         const tile = game.grid[newRow][newCol];
 
-        if (tile === TILES.FLOOR && Object.values(game.players).every(p => p.row !== newRow || p.col !== newCol)) {
+        if (tile === TILES.FLOOR || tile === TILES.FIRE && Object.values(game.players).some(p => p.row !== newRow || p.col !== newCol)) {
             player.row = newRow;
             player.col = newCol;
             player.x = newCol;
             player.y = newRow;
+            if (tile === TILES.FIRE) {
+                player.alive = false;
+            }
             game.emitGameState(io);
         } else if (tile === TILES.POWERUP_BOMB_COUNT || tile === TILES.POWERUP_BOMB_RANGE) {
             player.row = newRow;
