@@ -178,7 +178,7 @@ io.on(EVENTS.CONNECT, (socket) => {
 
         const tile = game.grid[newRow][newCol];
 
-        if (tile === TILES.FLOOR) {
+        if (tile === TILES.FLOOR && Object.values(game.players).every(p => p.row !== newRow || p.col !== newCol)) {
             player.row = newRow;
             player.col = newCol;
             player.x = newCol;
