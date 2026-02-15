@@ -114,6 +114,28 @@ class Game {
             }
         }, 1000);
     }
+
+    resetRound() {
+        this.grid = createGrid();
+        this.gameState = 'lobby';
+        this.readyPlayers.clear();
+        this.gamePaused = false;
+        this.gameStartTime = null;
+
+        // Reset players
+        Object.values(this.players).forEach(p => {
+            p.alive = true;
+            p.activeBombs = 0;
+            p.hasBomb = false;
+            p.maxBombs = 1;
+            p.bombRange = 2;
+
+            p.row = spawnPoints[p.number].row;
+            p.col = spawnPoints[p.number].col;
+            p.x = p.col;
+            p.y = p.row;
+        });
+    }
 }
 
 module.exports = Game;

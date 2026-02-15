@@ -122,6 +122,16 @@ io.on(EVENTS.CONNECT, (socket) => {
         io.to(game.id).emit(EVENTS.LOBBY_UPDATE, game.getLobbyData());
     });
 
+    socket.on('PLAY_AGAIN', () => {
+        const game = LobbyManager.getLobbyBySocketId(socket.id);
+        if (game) {
+            if (game.gameState !== 'lobby') {
+                game.resetRound();
+            }
+            io.to(game.id).emit(EVENTS.LOBBY_UPDATE, game.getLobbyData());
+        }
+    });
+
     // ... (Movement, Bomb, Pause, Disconnect logic remains the same) ...
     // BUT! In Disconnect, update the emit:
 
