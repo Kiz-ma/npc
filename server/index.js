@@ -177,8 +177,11 @@ io.on(EVENTS.CONNECT, (socket) => {
         }
 
         const tile = game.grid[newRow][newCol];
+        const hasPlayer = Object.values(game.players).some(p => p.alive && p.row === newRow && p.col === newCol);
 
-        if (tile === TILES.FLOOR || tile === TILES.FIRE && Object.values(game.players).some(p => p.row !== newRow || p.col !== newCol)) {
+        if (hasPlayer) return; // Block movement if tile is occupied by an alive player
+
+        if (tile === TILES.FLOOR || tile === TILES.FIRE) {
             player.row = newRow;
             player.col = newCol;
             player.x = newCol;

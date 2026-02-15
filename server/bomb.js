@@ -52,30 +52,46 @@ function explodeBomb(row, col, range, game, io) {
     game.emitGameState(io);
 
     // Tell clients to play explosion sound
-    io.emit('EXPLOSION');
+    io.to(game.id).emit('EXPLOSION');
 
     // Check if any alive player is standing on fire
     for (const id in game.players) {
         const p = game.players[id];
         if (game.grid[p.row][p.col] === TILES.FIRE && p.alive) {
             p.alive = false;
-            console.log('Player', p.number, 'was killed!');
+            console.log(`[${game.id}] Player ${p.number} killed by bomb`);
             // Tell clients to play death sound
-            io.emit('PLAYER_DIED', { name: p.name || 'Player ' + p.number });
+            io.to(game.id).emit('PLAYER_DIED', { name: p.name || 'Player ' + p.number });
         }
     }
 
     // Check for winner (last player standing)
     const alivePlayers = Object.values(game.players).filter(p => p.alive);
-    if (alivePlayers.length === 1 && game.gameState === 'playing') {
+    console.log(`[${game.id}] CHECK WIN: Alive=${alivePlayers.length}, State=${game.gameState}, Total=${Object.keys(game.players).length}`);
+
+    if (alivePlayers.length <= 1 && Object.keys(game.players).length > 1 && game.gameState === 'playing') {
         game.gameState = 'over';
-        alivePlayers[0].wins++;
-        game.playerWins[alivePlayers[0].number] = alivePlayers[0].wins;
-        console.log('Player', alivePlayers[0].number, 'wins!');
-        io.emit(EVENTS.GAME_OVER, {
-            winner: alivePlayers[0].number,
-            winnerName: alivePlayers[0].name || 'Player ' + alivePlayers[0].number,
-            wins: alivePlayers[0].wins
+
+        let winnerName = 'No one';
+        let winnerId = null;
+        let wins = 0;
+
+        if (alivePlayers.length === 1) {
+            const winner = alivePlayers[0];
+            winner.wins++;
+            game.playerWins[winner.number] = winner.wins;
+            winnerName = winner.name;
+            winnerId = winner.number;
+            wins = winner.wins;
+            console.log(`[${game.id}] Winner: ${winnerName}`);
+        } else {
+            console.log(`[${game.id}] Draw! Everyone died.`);
+        }
+
+        io.to(game.id).emit(EVENTS.GAME_OVER, {
+            winner: winnerId,
+            winnerName: winnerName,
+            wins: wins
         });
     }
 
