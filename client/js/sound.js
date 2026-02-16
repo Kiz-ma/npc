@@ -41,6 +41,7 @@ function stopGameMusic() {
 // Music disabled (empty functions for compatibility)
 function startMenuMusic() {}
 
+// --- Listen for sound events from server ---
 
 // Explosion sound – all players hear it
 socket.on("EXPLOSION", () => {

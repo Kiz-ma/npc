@@ -344,8 +344,19 @@ button:hover {
 }
 
 /* Tiles */
+/* Wall texture */
 .wall {
-    background-color: #555;
+    background-image: url('/assets/textures/soviet-block.png');
+    background-size: cover; /* Scale to fit 50x50 cell */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #555; /* Fallback color */
+    
+    /* Crisp pixel rendering */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
 
 .box {
