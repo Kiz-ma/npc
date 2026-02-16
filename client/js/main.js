@@ -1,115 +1,94 @@
-// main.js  Socket connection, shared state, and game rendering loop
-// This file loads FIRST so other scripts (lobby.js, pause.js, input.js) can use these variables
+// client/js/main.js
 
-// Create socket connection (global  used by all client scripts)
 const socket = io();
 
-// Shared state variables (modified by lobby.js, pause.js, and this file)
-let isReady = false;          // Whether this player has clicked Start
-let boardInitialized = false; // Whether the game board has been set up
-let timerInterval = null;     // Reference to the timer update interval
-let latestGameState = null;   // Most recent game state from server
-let gamePaused = false;       // Whether the game is currently paused
+let isReady = false;
+let boardInitialized = false;
+let timerInterval = null;
+let latestGameState = null;
+let gamePaused = false;
 
-//  Connection handler 
-socket.on('connect', () => {
+// Connection handler
+socket.on("connect", () => {
+  console.log("Connected! ID:", socket.id);
 
-    // Reset name input for new connection
-    document.getElementById('name-input-area').style.display = 'block';
-    document.getElementById('name-input').disabled = false;
-    document.getElementById('set-name-btn').disabled = false;
-    document.getElementById('set-name-btn').textContent = 'Set Name';
+  // Show main menu, hide everything else
+  document.getElementById("main-menu").style.display = "flex";
+  document.getElementById("lobby").style.display = "none";
+  document.getElementById("game-container").style.display = "none";
+  document.getElementById("pause-overlay").style.display = "none";
+  document.getElementById("spectate-msg").style.display = "none";
 
-    console.log('Connected! ID:', socket.id);
-    document.querySelector('h1').textContent = 'Bomberman';
+  // Reset name input for new connection - FIXED
+  document.getElementById("name-input-area").style.display = "block";
+  document.getElementById("name-input").disabled = false;
+  document.getElementById("name-input").value = ""; // Clear input
+  document.getElementById("set-name-btn").disabled = false;
+  document.getElementById("set-name-btn").textContent = "Set Name";
 
-    // Reset all state on reconnect
-    document.getElementById('game-board').innerHTML = '';
-    playerElements = {};
-    boardInitialized = false;
-    isReady = false;
-    latestGameState = null;
-
-    document.getElementById('start-btn').textContent = 'Start Game';
-    document.getElementById('start-btn').disabled = false;
-
-    // Show lobby, hide game
-    document.getElementById('game-board').style.display = 'none';
+  // Reset state
+  if (document.getElementById("game-board")) {
+    document.getElementById("game-board").innerHTML = "";
+  }
+  playerElements = {};
+  boardInitialized = false;
+  isReady = false;
+  latestGameState = null;
 });
 
-//  Disconnection handler 
-socket.on('disconnect', () => {
-    console.log('Disconnected from server!');
-    document.querySelector('h1').textContent = 'Server is Offline!';
+// Disconnection handler
+socket.on("disconnect", () => {
+  console.log("Disconnected from server!");
 });
 
-//  Receive game state from server (rendering happens in gameLoop) 
-socket.on('GAME_STATE', (data) => {
-    latestGameState = data;
+// Receive game state
+socket.on("GAME_STATE", (data) => {
+  latestGameState = data;
 });
 
-//  RequestAnimationFrame rendering loop (runs at 60 FPS) 
+// Game loop
 function gameLoop() {
-    if (latestGameState) {
-        const data = latestGameState;
+  if (latestGameState) {
+    const data = latestGameState;
 
-        // Show game board, hide lobby
-        document.getElementById('lobby').style.display = 'none';
-        document.getElementById('game-board').style.display = 'grid';
+    // Show game container, hide others
+    document.getElementById("lobby").style.display = "none";
+    document.getElementById("main-menu").style.display = "none";
+    document.getElementById("game-container").style.display = "flex";
+    document.getElementById("game-board").style.display = "grid";
 
-        // Initialize board once per round
-        if (!boardInitialized) {
-            document.getElementById('game-board').innerHTML = '';
-            playerElements = {};
-            initBoard();
-            boardInitialized = true;
-            startGameMusic();
-        }
-
-        // Render the grid and player positions
-        updateBoard(data.grid);
-        updatePlayers(data.players);
-
-        // Show spectate message if this player is dead
-        if (data.players[socket.id] && !data.players[socket.id].alive) {
-            document.getElementById('spectate-msg').style.display = 'block';
-        } else {
-            document.getElementById('spectate-msg').style.display = 'none';
-        }
-
-        // Show the HUD (timer + scoreboard)
-        document.getElementById('game-hud').style.display = 'block';
-
-        // Start client-side timer (only once, synced with server time)
-        if (!timerInterval && !gamePaused) {
-            const startTime = Date.now() - (data.timer * 1000);
-            timerInterval = setInterval(() => {
-                const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
-                const minutes = Math.floor(totalSeconds / 60);
-                const seconds = totalSeconds % 60;
-                document.getElementById('game-timer').textContent =
-                    '⏱ ' + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
-            }, 100);
-        }
-
-        // Update scoreboard with all players
-        const scoreboard = document.getElementById('scoreboard');
-        scoreboard.innerHTML = '';
-        for (const id in data.players) {
-            const p = data.players[id];
-            const div = document.createElement('div');
-            div.style.padding = '5px 10px';
-            div.style.border = '2px solid ' + (p.alive ? '#44CC44' : '#FF4444');
-            div.style.borderRadius = '5px';
-            div.style.opacity = p.alive ? '1' : '0.5';
-            div.textContent = (p.name || 'Player ' + p.number) + ' | 🏆' + p.wins;
-            scoreboard.appendChild(div);
-        }
+    // Initialize board once
+    if (!boardInitialized) {
+      document.getElementById("game-board").innerHTML = "";
+      playerElements = {};
+      initBoard();
+      boardInitialized = true;
+      startGameMusic();
     }
 
-    // Keep the loop running at 60 FPS
-    requestAnimationFrame(gameLoop);
+    // Render
+    updateBoard(data.grid);
+    updatePlayers(data.players);
+    updatePlayerCards(data.players);
+
+    // Spectate message
+    if (data.players[socket.id] && !data.players[socket.id].alive) {
+      document.getElementById("spectate-msg").style.display = "block";
+    } else {
+      document.getElementById("spectate-msg").style.display = "none";
+    }
+
+    // Timer - FIXED: Reset properly
+    if (!timerInterval && !gamePaused) {
+      const startTime = Date.now() - data.timer * 1000;
+      timerInterval = setInterval(() => {
+        const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
+        updateTimerDisplay(totalSeconds);
+      }, 100);
+    }
+  }
+
+  requestAnimationFrame(gameLoop);
 }
 
-// Start the rendering loop
 requestAnimationFrame(gameLoop);

@@ -7,10 +7,9 @@
 </head>
 
 <body>
-    <h1>Boberman</h1>
-
-    <!-- 1. MAIN MENU -->
+    <!-- MAIN MENU -->
     <div id="main-menu">
+        <h1>Boberman</h1>
         <div class="menu-section">
             <h2>Create Game</h2>
             <input type="text" id="create-name" placeholder="Lobby Name" maxlength="15">
@@ -27,7 +26,7 @@
         <div id="error-msg"></div>
     </div>
 
-    <!-- 2. LOBBY -->
+    <!-- LOBBY -->
     <div id="lobby">
         <h2 id="lobby-title">Lobby</h2>
         <p id="lobby-status">Waiting for players...</p>
@@ -44,18 +43,60 @@
         <button id="leave-btn" style="display:none;">Leave Game</button>
     </div>
 
-    <!-- 3. GAME HUD -->
-    <div id="game-hud">
-        <p id="game-timer">⏱ 0:00</p>
-        <div id="scoreboard"></div>
+    <!-- GAME CONTAINER (NEW LAYOUT) -->
+    <div id="game-container">
+        <!-- LEFT SIDEBAR -->
+        <div id="game-sidebar">
+            <!-- Timer -->
+            <div id="sidebar-timer" class="sidebar-section">
+                <div class="timer-label">BOBSTER</div>
+                <div id="game-timer-display">0:00</div>
+            </div>
+
+            <!-- Player Cards -->
+            <div id="sidebar-players" class="sidebar-section">
+                <div class="player-card" id="player-card-1">
+                    <div class="player-avatar">🙂</div>
+                    <div class="player-info">
+                        <div class="player-card-name">PLAYER 1</div>
+                    </div>
+                </div>
+                <div class="player-card" id="player-card-2">
+                    <div class="player-avatar">🙂</div>
+                    <div class="player-info">
+                        <div class="player-card-name">PLAYER 2</div>
+                    </div>
+                </div>
+                <div class="player-card" id="player-card-3">
+                    <div class="player-avatar">🙂</div>
+                    <div class="player-info">
+                        <div class="player-card-name">PLAYER 3</div>
+                    </div>
+                </div>
+                <div class="player-card" id="player-card-4">
+                    <div class="player-avatar">🙂</div>
+                    <div class="player-info">
+                        <div class="player-card-name">PLAYER 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div id="sidebar-controls" class="sidebar-section">
+                <button id="music-toggle-btn" class="control-btn">MUSIC</button>
+                <button id="fx-toggle-btn" class="control-btn">FX</button>
+                <button id="quit-game-btn" class="control-btn quit-btn">QUIT</button>
+            </div>
+        </div>
+
+        <!-- GAME BOARD -->
+        <div id="game-board"></div>
     </div>
 
-    <!-- 4. GAME BOARD -->
-    <div id="game-board"></div>
+    <!-- SPECTATE MESSAGE -->
+    <p id="spectate-msg">👀 You died! Spectating...</p>
 
-    <!-- 5. MESSAGES & OVERLAYS -->
-    <p id="spectate-msg">💀 You died! Spectating...</p>
-
+    <!-- PAUSE OVERLAY -->
     <div id="pause-overlay">
         <h2>⏸ Game Paused</h2>
         <p id="pause-info"></p>
@@ -67,6 +108,7 @@
     <!-- SCRIPTS -->
     <script src="/socket.io/socket.io.js"></script>
     <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/main.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/sound.js"></script>

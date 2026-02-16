@@ -1,36 +1,55 @@
-// sound.js — Sound effects and music manager
+// client/js/sound.js – Sound effects and music manager
 // Depends on: socket (from main.js)
 
 // --- Sound Effects ---
 const sfx = {
-    start: new Audio('/sounds/sound when clicking start.mp3'),
-    explosion: new Audio('/sounds/bomb explison.mp3'),
-    death: new Audio('/sounds/deadth sound.mp3')
+  start: new Audio("/sounds/sound when clicking start.mp3"),
+  explosion: new Audio("/sounds/bomb explison.mp3"),
+  death: new Audio("/sounds/deadth sound.mp3"),
 };
 
 // Play a sound effect (resets if already playing)
 function playSound(name) {
-    if (sfx[name]) {
-        sfx[name].currentTime = 0;
-        sfx[name].play().catch(() => { }); // catch browser autoplay restrictions
-    }
+  if (sfx[name]) {
+    sfx[name].currentTime = 0;
+    sfx[name].play().catch(() => {}); // catch browser autoplay restrictions
+  }
 }
 
-// --- Music disabled ---
-function startMenuMusic() { }
-function startGameMusic() { }
-function stopGameMusic() { }
+// Make playSound globally accessible
+window.playSound = playSound;
 
-// --- Listen for sound events from server ---
+// --- Background Music (NEW) ---
+const gameMusic = new Audio("/sounds/game-music.mp3");
+gameMusic.loop = true;
+gameMusic.volume = 0.3; // 30% volume
 
-// Explosion sound — all players hear it
-socket.on('EXPLOSION', () => {
-    playSound('explosion');
+// Start game music
+function startGameMusic() {
+  gameMusic.currentTime = 0;
+  gameMusic.play().catch((err) => {
+    console.log("Music autoplay prevented:", err);
+  });
+}
+
+// Stop game music
+function stopGameMusic() {
+  gameMusic.pause();
+  gameMusic.currentTime = 0;
+}
+
+// Music disabled (empty functions for compatibility)
+function startMenuMusic() {}
+
+
+// Explosion sound – all players hear it
+socket.on("EXPLOSION", () => {
+  playSound("explosion");
 });
 
-// Death sound — plays shortly after explosion
-socket.on('PLAYER_DIED', (data) => {
-    setTimeout(() => {
-        playSound('death');
-    }, 300); // slight delay after explosion sound
+// Death sound – plays shortly after explosion
+socket.on("PLAYER_DIED", (data) => {
+  setTimeout(() => {
+    playSound("death");
+  }, 300); // slight delay after explosion sound
 });
