@@ -21,7 +21,7 @@ function updatePlayerCards(players) {
         card.classList.add("dead");
       }
 
-      // Add player number class for coloring
+      // Add player number class for coloring... 67!!!!!!!!!!!!!!!
       card.className = `player-card player-${playerNumber}`;
       if (!player.alive) card.classList.add("dead");
     }
