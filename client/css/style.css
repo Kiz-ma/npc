@@ -13,7 +13,7 @@ body {
     overflow: hidden;
 }
 
-/* ===== HIDE ALL SCREENS BY DEFAULT ===== */
+/* HIDE ALL SCREENS BY DEFAULT */
 #main-menu,
 #lobby,
 #game-container,
@@ -27,7 +27,7 @@ body {
     display: block;
 }
 
-/* ===== MAIN MENU ===== */
+/* MAIN MENU */
 #main-menu {
     text-align: center;
     padding: 40px 20px;
@@ -303,6 +303,13 @@ button:hover {
     letter-spacing: 0.5px;
 }
 
+.player-score {
+    font-size: 12px;
+    margin-top: 2px;
+    color: #000;
+    font-weight: bold;
+}
+
 /* Timer section - horizontal layout */
 #sidebar-timer {
     padding: 0;
@@ -375,7 +382,7 @@ button:hover {
     background: #cc0000 !important;
 }
 
-/* ===== GAME BOARD ===== */
+/* GAME BOARD */
 #game-board {
     margin: auto;
     display: grid;
@@ -471,7 +478,7 @@ button:hover {
     image-rendering: pixelated;
 }
 
-/* ===== SPECTATE MESSAGE ===== */
+/* SPECTATE MESSAGE */
 #spectate-msg {
     position: fixed;
     top: 50%;
@@ -485,7 +492,7 @@ button:hover {
     pointer-events: none;
 }
 
-/* ===== PAUSE OVERLAY ===== */
+/* PAUSE OVERLAY */
 #pause-overlay {
     position: fixed;
     top: 0;

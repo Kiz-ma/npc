@@ -21,6 +21,7 @@ class Game {
         this.gameStartTime = null;
 
         this.playerWins = { 0: 0, 1: 0, 2: 0, 3: 0 };
+        this.playerBoxScores = { 0: 0, 1: 0, 2: 0, 3: 0 };
     }
 
     // Helper to format lobby data for clients
@@ -59,7 +60,8 @@ class Game {
             maxBombs: 1,
             bombRange: 1,
             alive: true,
-            wins: this.playerWins[playerNumber] || 0
+            wins: this.playerWins[playerNumber] || 0,
+            boxesDestroyed: this.playerBoxScores[playerNumber] || 0
         };
 
         this.players[socket.id] = player;

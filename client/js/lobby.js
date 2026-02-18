@@ -3,9 +3,30 @@
 
 // Lobby updates from server
 const playerListEl = document.getElementById("player-list");
+const copyLinkBtn = document.getElementById("copy-link-btn");
+
+if (copyLinkBtn) {
+  copyLinkBtn.addEventListener("click", () => {
+    const lobbyTitle = document.getElementById("lobby-title").textContent;
+    // Title format: "Lobby: ID"
+    const lobbyId = lobbyTitle.replace("Lobby: ", "").trim();
+    if (lobbyId) {
+      const url = `${window.location.origin}/?lobby=${lobbyId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const originalText = copyLinkBtn.textContent;
+        copyLinkBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyLinkBtn.textContent = originalText;
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+  });
+}
 
 socket.on("LOBBY_UPDATE", (data) => {
-  // 1. Render Player List
+  // Render Player List
   if (data.players && Array.isArray(data.players)) {
     playerListEl.innerHTML = "";
     data.players.forEach((p) => {
@@ -13,13 +34,13 @@ socket.on("LOBBY_UPDATE", (data) => {
       li.className = `player-item ${p.ready ? "ready" : "not-ready"}`;
       li.innerHTML = `
                 <span class="player-name">${p.name || "Joining..."}</span>
-                <span class="player-status">${p.ready ? "✅ READY" : "❌ NOT READY"}</span>
+                <span class="player-status">${p.ready ? "✅ READY " + p.name : "❌ NOT READY " + p.name}</span>
             `;
       playerListEl.appendChild(li);
     });
   }
 
-  // 2. Update Status Text
+  // Update Status Text
   if (data.countdown !== undefined) {
     document.getElementById("lobby-status").textContent =
       `Starting in ${data.countdown}...`;
@@ -28,7 +49,7 @@ socket.on("LOBBY_UPDATE", (data) => {
       `Players: ${data.readyCount}/${data.total} Ready`;
   }
 
-  // 3. Show/Hide Start Button
+  // Show/Hide Start Button
   if (!isReady && document.getElementById("name-input").disabled) {
     document.getElementById("start-btn").style.display = "inline-block";
     document.getElementById("start-btn").textContent = "Ready Up";

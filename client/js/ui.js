@@ -18,6 +18,12 @@ function updatePlayerCards(players) {
       const nameEl = card.querySelector(".player-card-name");
       nameEl.textContent = player.name || `PLAYER ${player.number + 1}`;
 
+      // Update wins/score
+      const winsEl = card.querySelector(".player-score");
+      if (winsEl) {
+        winsEl.textContent = `Boxes: ${player.boxesDestroyed || 0}`;
+      }
+
       // Update alive/dead status
       if (player.alive) {
         card.classList.remove("dead");

@@ -62,3 +62,23 @@ socket.on('LOBBY_JOINED', (data) => {
 socket.on('LOBBY_ERROR', (msg) => {
     showError(msg);
 });
+
+// Check for URL parameters
+document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const lobbyParam = urlParams.get('lobby') || urlParams.get('box');
+
+    if (lobbyParam) {
+        const joinInput = document.getElementById('join-id');
+        joinInput.value = lobbyParam;
+
+        // Auto-click join button
+        const joinBtn = document.getElementById('join-btn');
+        if (joinBtn) {
+            // Small delay to ensure socket is ready/listeners attached
+            setTimeout(() => {
+                joinBtn.click();
+            }, 100);
+        }
+    }
+});

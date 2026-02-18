@@ -4,7 +4,10 @@ const { EVENTS, TILES } = require('../shared/constants');
 const { clearFire } = require('./grid');
 
 // Handle a bomb exploding at the given position
-function explodeBomb(row, col, range, game, io) {
+function explodeBomb(row, col, range, game, io, ownerId) {
+    // If game isn't being played, don't explode the bomb.
+    if (game.gameState !== 'playing') return;
+
     // Directions the fire spreads (up, down, left, right)
     const directions = [
         { row: -1, col: 0 },
@@ -34,6 +37,16 @@ function explodeBomb(row, col, range, game, io) {
 
             if (tile === TILES.BOX) {
                 game.grid[newRow][newCol] = TILES.FIRE;
+
+                // Increment score for the bomb owner
+                // ownerId might be a socket ID or player number? 
+                // Let's pass socket ID to be safe, then look up player
+                if (ownerId && game.players[ownerId]) {
+                    const player = game.players[ownerId];
+                    player.boxesDestroyed = (player.boxesDestroyed || 0) + 1;
+                    game.playerBoxScores[player.number] = player.boxesDestroyed;
+                    // console.log(`[${game.id}] Player ${player.number} broke a box! Score: ${player.boxesDestroyed}`);
+                }
 
                 // Chance to drop power-up
                 if (Math.random() < 0.3) {
