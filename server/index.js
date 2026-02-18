@@ -158,50 +158,79 @@ io.on(EVENTS.CONNECT, (socket) => {
     // Just make sure there are no other manual LOBBY_UPDATE emits!
 
     // (Include the movement/bomb handlers here)
-    socket.on(EVENTS.PLAYER_MOVE, (data) => {
-        const game = LobbyManager.getLobbyBySocketId(socket.id);
-        if (!game || game.gameState !== 'playing' || game.gamePaused) return;
+socket.on(EVENTS.PLAYER_MOVE, (data) => {
+  const game = LobbyManager.getLobbyBySocketId(socket.id);
+  if (!game || game.gameState !== "playing" || game.gamePaused) return;
 
-        const player = game.players[socket.id];
-        if (!player || !player.alive) return;
+  const player = game.players[socket.id];
+  if (!player || !player.alive) return;
 
-        let newRow = player.row;
-        let newCol = player.col;
+  let newRow = player.row;
+  let newCol = player.col;
 
-        switch (data.key) {
-            case 'ArrowUp': case 'KeyW': newRow -= 1; break;
-            case 'ArrowDown': case 'KeyS': newRow += 1; break;
-            case 'ArrowLeft': case 'KeyA': newCol -= 1; break;
-            case 'ArrowRight': case 'KeyD': newCol += 1; break;
-            default: return;
-        }
+  switch (data.key) {
+    case "ArrowUp":
+    case "KeyW":
+      newRow -= 1;
+      break;
+    case "ArrowDown":
+    case "KeyS":
+      newRow += 1;
+      break;
+    case "ArrowLeft":
+    case "KeyA":
+      newCol -= 1;
+      break;
+    case "ArrowRight":
+    case "KeyD":
+      newCol += 1;
+      break;
+    default:
+      return;
+  }
 
-        const tile = game.grid[newRow][newCol];
-        const hasPlayer = Object.values(game.players).some(p => p.alive && p.row === newRow && p.col === newCol);
+  const tile = game.grid[newRow][newCol];
+  const hasPlayer = Object.values(game.players).some(
+    (p) => p.alive && p.row === newRow && p.col === newCol,
+  );
 
-        if (hasPlayer) return; // Block movement if tile is occupied by an alive player
+  if (hasPlayer) return;
 
-        if (tile === TILES.FLOOR || tile === TILES.FIRE) {
-            player.row = newRow;
-            player.col = newCol;
-            player.x = newCol;
-            player.y = newRow;
-            if (tile === TILES.FIRE) {
-                player.alive = false;
-            }
-            game.emitGameState(io);
-        } else if (tile === TILES.POWERUP_BOMB_COUNT || tile === TILES.POWERUP_BOMB_RANGE) {
-            player.row = newRow;
-            player.col = newCol;
-            player.x = newCol;
-            player.y = newRow;
-            if (tile === TILES.POWERUP_BOMB_COUNT) player.maxBombs++;
-            else player.bombRange++;
+  if (tile === TILES.FLOOR || tile === TILES.FIRE) {
+    player.row = newRow;
+    player.col = newCol;
+    player.x = newCol;
+    player.y = newRow;
+    if (tile === TILES.FIRE) {
+      player.alive = false;
+    }
+    game.emitGameState(io);
+  } else if (
+    tile === TILES.POWERUP_BOMB_COUNT ||
+    tile === TILES.POWERUP_BOMB_RANGE
+  ) {
+    player.row = newRow;
+    player.col = newCol;
+    player.x = newCol;
+    player.y = newRow;
 
-            game.grid[newRow][newCol] = TILES.FLOOR;
-            game.emitGameState(io);
-        }
+    // Add powerup to player
+    if (tile === TILES.POWERUP_BOMB_COUNT) player.maxBombs++;
+    else player.bombRange++;
+
+    // Clear the powerup from grid
+    game.grid[newRow][newCol] = TILES.FLOOR;
+
+    // NEW: Emit powerup collected event for sound
+    io.to(game.id).emit("POWERUP_COLLECTED", {
+      playerId: player.id,
+      playerName: player.name,
+      powerupType: tile === TILES.POWERUP_BOMB_COUNT ? "bomb" : "range",
     });
+
+    game.emitGameState(io);
+  }
+});
 
     socket.on(EVENTS.PLACE_BOMB, () => {
         const game = LobbyManager.getLobbyBySocketId(socket.id);

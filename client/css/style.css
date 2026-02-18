@@ -183,76 +183,84 @@ button:hover {
     width: auto;
 }
 
-/* ===== GAME CONTAINER ===== */
+/* ===== GAME CONTAINER (SINGLE TOP BAR) ===== */
 #game-container {
-    height: 100vh;
     width: 100vw;
-    display: flex;
-    background: #000;
-}
-
-/* ===== SIDEBAR ===== */
-#game-sidebar {
-    width: 200px;
-    background: #fff;
-    border-right: 5px solid #000;
+    height: 100vh;
+    background: #f0f0f0;
     display: flex;
     flex-direction: column;
-    padding: 0;
+    overflow: hidden;
+}
+
+/* ===== TOP BAR - Everything in one row ===== */
+#game-sidebar {
+    height: 130px;
+    width: 100%;
+    background: #fff;
+    border-bottom: 5px solid #000;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 30px;
     flex-shrink: 0;
 }
 
-.sidebar-section {
-    border-bottom: 3px solid #000;
-}
-
-/* Timer */
-#sidebar-timer {
-    padding: 15px;
-    text-align: center;
-    background: #fff;
-}
-
-.timer-label {
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #000;
-    letter-spacing: 2px;
-}
-
-#game-timer-display {
-    font-size: 36px;
-    font-weight: bold;
-    color: #000;
-}
-
-/* Player Cards */
+/* Player Cards - horizontal layout */
 #sidebar-players {
-    flex: 1;
-    padding: 10px;
-    background: #fff;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
 }
 
 .player-card {
     background: #f5f5f5;
-    border: 3px solid #000;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 10px;
+    border: 5px solid #000;
+    border-radius: 12px;
+    padding: 10px 18px;
+    min-width: 120px;
+    text-align: center;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    transition: all 0.3s;
+    margin: 0;
 }
 
 .player-card.dead {
-    opacity: 0.4;
+    opacity: 0.3;
+    border-color: #999;
+}
+
+.player-card.player-1 {
+    border-color: #4488FF;
+    background: #E3F2FD;
+}
+
+.player-card.player-2 {
+    border-color: #FF4444;
+    background: #FFEBEE;
+}
+
+.player-card.player-3 {
+    border-color: #44CC44;
+    background: #E8F5E9;
+}
+
+.player-card.player-4 {
+    border-color: #FFAA00;
+    background: #FFF3E0;
 }
 
 .player-avatar {
-    width: 50px;
-    height: 50px;
+    width: 55px;
+    height: 55px;
     border: 3px solid #000;
     border-radius: 8px;
     display: flex;
@@ -261,6 +269,10 @@ button:hover {
     font-size: 32px;
     background: #fff;
     flex-shrink: 0;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    object-fit: contain;
 }
 
 .player-card.player-1 .player-avatar {
@@ -283,39 +295,70 @@ button:hover {
     background: #FFF3E0;
 }
 
-.player-info {
-    flex: 1;
-    min-width: 0;
-}
-
 .player-card-name {
     font-size: 13px;
     font-weight: bold;
     color: #000;
     text-transform: uppercase;
-    word-wrap: break-word;
+    letter-spacing: 0.5px;
 }
 
-/* Controls */
+/* Timer section - horizontal layout */
+#sidebar-timer {
+    padding: 0;
+    background: transparent;
+    border: none;
+    margin-left: auto;
+    margin-right: 10px;
+}
+
+.timer-label {
+    display: none;
+}
+
+#game-timer-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #000;
+    border: 5px solid #000;
+    border-radius: 10px;
+    padding: 10px 25px;
+    background: #f5f5f5;
+    min-width: 160px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Controls section - horizontal layout */
 #sidebar-controls {
-    padding: 10px;
-    background: #fff;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: none;
 }
 
 .control-btn {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 8px;
+    width: auto;
+    min-width: 90px;
+    padding: 14px 22px;
+    margin: 0;
     background: #eee;
     color: #000;
-    border: 3px solid #000;
-    border-radius: 4px;
+    border: 5px solid #000;
+    border-radius: 10px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
 .control-btn:hover {
     background: #ddd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .control-btn.active {
@@ -336,23 +379,22 @@ button:hover {
 #game-board {
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(15, 50px); /* CHANGED from 32px to 50px */
-    grid-template-rows: repeat(15, 50px); /* CHANGED from 32px to 50px */
-    border: 4px solid #666;
+    grid-template-columns: repeat(15, 50px);
+    grid-template-rows: repeat(15, 50px);
+    border: 6px solid #000;
     position: relative;
     background: #000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    place-self: center;
 }
 
-/* Tiles */
-/* Wall texture */
+/* ===== TILES ===== */
 .wall {
     background-image: url('/assets/textures/soviet-block.png');
-    background-size: cover; /* Scale to fit 50x50 cell */
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: #555; /* Fallback color */
-    
-    /* Crisp pixel rendering */
+    background-color: #555;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-crisp-edges;
     image-rendering: pixelated;
@@ -378,8 +420,7 @@ button:hover {
 }
 
 @keyframes fireFlicker {
-    0%,
-    100% {
+    0%, 100% {
         opacity: 1;
     }
     50% {
@@ -416,8 +457,6 @@ button:hover {
 .player {
     position: absolute;
     transition: transform 0.15s linear;
-    
-    /* Force crisp pixel rendering */
     image-rendering: optimizeSpeed;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-optimize-contrast;
@@ -425,9 +464,9 @@ button:hover {
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     -ms-interpolation-mode: nearest-neighbor;
+    z-index: 10;
 }
 
-/* Ensure images don't get blurry */
 .player img {
     image-rendering: pixelated;
 }
