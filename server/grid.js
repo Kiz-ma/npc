@@ -5,9 +5,9 @@ const { TILES, GRID_WIDTH, GRID_HEIGHT } = require('../shared/constants');
 // Spawn points for up to 4 players (one in each corner)
 const spawnPoints = [
     { row: 1, col: 1 },                          // Top-left
+    { row: GRID_HEIGHT - 2, col: GRID_WIDTH - 2 },  // Bottom-right
     { row: 1, col: GRID_WIDTH - 2 },              // Top-right
-    { row: GRID_HEIGHT - 2, col: 1 },              // Bottom-left
-    { row: GRID_HEIGHT - 2, col: GRID_WIDTH - 2 }  // Bottom-right
+    { row: GRID_HEIGHT - 2, col: 1 }              // Bottom-left
 ];
 
 // Create a new randomized grid with safe spawn corners
