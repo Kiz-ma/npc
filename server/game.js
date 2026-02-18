@@ -57,7 +57,7 @@ class Game {
             hasBomb: false,
             activeBombs: 0,
             maxBombs: 1,
-            bombRange: 2,
+            bombRange: 1,
             alive: true,
             wins: this.playerWins[playerNumber] || 0
         };
