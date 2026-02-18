@@ -114,7 +114,6 @@ io.on(EVENTS.CONNECT, (socket) => {
             console.log(`[${game.id}] All players ready! Starting countdown...`);
             game.startCountDown(5, io);
         } else if (ready === 1 && total >= 2) {
-            // game.startCountDown(60, io); // Optional: disable auto-start for now unless requested
             console.log(`[${game.id}] First player ready. Waiting for others.`);
         }
 
@@ -226,7 +225,7 @@ io.on(EVENTS.CONNECT, (socket) => {
                 return;
             }
             if (player.activeBombs > 0) player.activeBombs--;
-            explodeBomb(bombRow, bombCol, player.bombRange, game, io);
+            explodeBomb(bombRow, bombCol, player.bombRange, game, io, socket.id);
         }, 3000);
     });
 

@@ -13,7 +13,7 @@ body {
     overflow: hidden;
 }
 
-/* ===== HIDE ALL SCREENS BY DEFAULT ===== */
+/* HIDE ALL SCREENS BY DEFAULT */
 #main-menu,
 #lobby,
 #game-container,
@@ -27,7 +27,7 @@ body {
     display: block;
 }
 
-/* ===== MAIN MENU ===== */
+/* MAIN MENU */
 #main-menu {
     text-align: center;
     padding: 40px 20px;
@@ -296,6 +296,13 @@ button:hover {
     word-wrap: break-word;
 }
 
+.player-score {
+    font-size: 12px;
+    margin-top: 2px;
+    color: #000;
+    font-weight: bold;
+}
+
 /* Controls */
 #sidebar-controls {
     padding: 10px;
@@ -332,12 +339,12 @@ button:hover {
     background: #cc0000 !important;
 }
 
-/* ===== GAME BOARD ===== */
+/* GAME BOARD */
 #game-board {
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(15, 50px); /* CHANGED from 32px to 50px */
-    grid-template-rows: repeat(15, 50px); /* CHANGED from 32px to 50px */
+    grid-template-columns: repeat(15, 50px);
+    grid-template-rows: repeat(15, 50px);
     border: 4px solid #666;
     position: relative;
     background: #000;
@@ -347,12 +354,10 @@ button:hover {
 /* Wall texture */
 .wall {
     background-image: url('/assets/textures/soviet-block.png');
-    background-size: cover; /* Scale to fit 50x50 cell */
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: #555; /* Fallback color */
-    
-    /* Crisp pixel rendering */
+    background-color: #555;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-crisp-edges;
     image-rendering: pixelated;
@@ -378,10 +383,12 @@ button:hover {
 }
 
 @keyframes fireFlicker {
+
     0%,
     100% {
         opacity: 1;
     }
+
     50% {
         opacity: 0.7;
     }
@@ -416,8 +423,6 @@ button:hover {
 .player {
     position: absolute;
     transition: transform 0.15s linear;
-    
-    /* Force crisp pixel rendering */
     image-rendering: optimizeSpeed;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-optimize-contrast;
@@ -427,12 +432,11 @@ button:hover {
     -ms-interpolation-mode: nearest-neighbor;
 }
 
-/* Ensure images don't get blurry */
 .player img {
     image-rendering: pixelated;
 }
 
-/* ===== SPECTATE MESSAGE ===== */
+/* SPECTATE MESSAGE */
 #spectate-msg {
     position: fixed;
     top: 50%;
@@ -446,7 +450,7 @@ button:hover {
     pointer-events: none;
 }
 
-/* ===== PAUSE OVERLAY ===== */
+/* PAUSE OVERLAY */
 #pause-overlay {
     position: fixed;
     top: 0;

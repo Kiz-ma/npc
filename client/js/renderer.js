@@ -3,7 +3,7 @@
 const GRID_WIDTH = 15;
 const GRID_HEIGHT = 15;
 const CELL_SIZE = 50;
-const PLAYER_SIZE = 64; 
+const PLAYER_SIZE = 64;
 const PLAYER_GLOW_COLORS = ["#4488FF", "#FF4444", "#44CC44", "#FFAA00"];
 
 // Player images array
@@ -80,16 +80,16 @@ function updatePlayers(serverPlayers) {
       const glowColor = PLAYER_GLOW_COLORS[serverPlayer.number] || "#FFD700";
 
       // Use PNG image - BIGGER SIZE
-playerDiv.style.backgroundImage = `url('${PLAYER_IMAGES[serverPlayer.number]}')`;
-playerDiv.style.backgroundSize = "cover"; // Changed from "contain"
-playerDiv.style.backgroundPosition = "center";
-playerDiv.style.backgroundRepeat = "no-repeat";
+      playerDiv.style.backgroundImage = `url('${PLAYER_IMAGES[serverPlayer.number]}')`;
+      playerDiv.style.backgroundSize = "cover"; // Changed from "contain"
+      playerDiv.style.backgroundPosition = "center";
+      playerDiv.style.backgroundRepeat = "no-repeat";
       // Crisp rendering for pixel art
-playerDiv.style.imageRendering = "pixelated";
-playerDiv.style.imageRendering = "-moz-crisp-edges";
-playerDiv.style.imageRendering = "-webkit-optimize-contrast";
-playerDiv.style.imageRendering = "crisp-edges";
-playerDiv.style.msInterpolationMode = "nearest-neighbor";
+      playerDiv.style.imageRendering = "pixelated";
+      playerDiv.style.imageRendering = "-moz-crisp-edges";
+      playerDiv.style.imageRendering = "-webkit-optimize-contrast";
+      playerDiv.style.imageRendering = "crisp-edges";
+      playerDiv.style.msInterpolationMode = "nearest-neighbor";
       // Apply colored glow
       playerDiv.style.filter = `drop-shadow(0 0 12px ${glowColor}) drop-shadow(0 0 8px ${glowColor})`;
 

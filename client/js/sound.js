@@ -1,7 +1,7 @@
 // client/js/sound.js – Sound effects and music manager
 // Depends on: socket (from main.js)
 
-// --- Sound Effects ---
+// Sound Effects
 const sfx = {
   start: new Audio("/sounds/sound when clicking start.mp3"),
   explosion: new Audio("/sounds/bomb explison.mp3"),
@@ -12,14 +12,14 @@ const sfx = {
 function playSound(name) {
   if (sfx[name]) {
     sfx[name].currentTime = 0;
-    sfx[name].play().catch(() => {}); // catch browser autoplay restrictions
+    sfx[name].play().catch(() => { }); // catch browser autoplay restrictions
   }
 }
 
 // Make playSound globally accessible
 window.playSound = playSound;
 
-// --- Background Music (NEW) ---
+// Background Music
 const gameMusic = new Audio("/sounds/game-music.mp3");
 gameMusic.loop = true;
 gameMusic.volume = 0.3; // 30% volume
@@ -39,9 +39,9 @@ function stopGameMusic() {
 }
 
 // Music disabled (empty functions for compatibility)
-function startMenuMusic() {}
+function startMenuMusic() { }
 
-// --- Listen for sound events from server ---
+// Listen for sound events from server
 
 // Explosion sound – all players hear it
 socket.on("EXPLOSION", () => {
