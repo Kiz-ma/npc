@@ -36,6 +36,11 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    background-image: url('/assets/wallpapers/menu-background.gif'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 #main-menu h1 {
