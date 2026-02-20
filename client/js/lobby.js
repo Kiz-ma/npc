@@ -6,10 +6,14 @@ const copyLinkBtn = document.getElementById("copy-link-btn");
 
 // ===== SKIN SELECTION =====
 const SKINS = [
-  { name: "BOBER 1", src: "/assets/skins/skin-1.png" },
-  { name: "BOBER 2", src: "/assets/skins/skin-2.png" },
-  { name: "BOBER 3", src: "/assets/skins/skin-3.png" },
-  { name: "BOBER 4", src: "/assets/skins/skin-4.png" },
+  { name: "BOBER", src: "/assets/skins/skin-1.png" },
+  { name: "PINGVIN", src: "/assets/skins/skin-2.png" },
+  { name: "SKUUNKS", src: "/assets/skins/skin-3.png" },
+  { name: "RATATOUILLE", src: "/assets/skins/skin-4.png" },
+  { name: "JEŻYK", src: "/assets/skins/skin-5.png" },
+  { name: "USSIK", src: "/assets/skins/skin-6.png" },
+  { name: "CHOMIK", src: "/assets/skins/skin-7.png" },
+  { name: "FREDDY", src: "/assets/skins/skin-8.png" },
 ];
 
 let selectedSkinIndex = 0;
