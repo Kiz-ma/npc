@@ -1,18 +1,22 @@
 // client/js/ui.js
-// Handles UI updates for the sidebar and game display
+// Handles UI updates for the sidebar
 
 // Update player cards in sidebar
 function updatePlayerCards(players) {
-  let playerNumber = 1;
+  const playerArray = Object.values(players).sort(
+    (a, b) => a.number - b.number,
+  );
 
-  for (const id in players) {
-    const player = players[id];
-    const card = document.getElementById(`player-card-${playerNumber}`);
+  playerArray.forEach((player, index) => {
+    const cardNum = index + 1;
+    const card = document.getElementById(`player-card-${cardNum}`);
 
     if (card) {
+      card.style.display = "flex";
+
       // Update name
       const nameEl = card.querySelector(".player-card-name");
-      nameEl.textContent = player.name || `PLAYER ${playerNumber}`;
+      nameEl.textContent = player.name || `PLAYER ${player.number + 1}`;
 
       // Update wins/score
       const winsEl = card.querySelector(".player-score");
@@ -27,16 +31,14 @@ function updatePlayerCards(players) {
         card.classList.add("dead");
       }
 
-      // Add player number class for coloring... 67!!!!!!!!!!!!!!!
-      card.className = `player-card player-${playerNumber}`;
+      // Add player color class
+      card.className = `player-card player-${player.number + 1}`;
       if (!player.alive) card.classList.add("dead");
     }
-
-    playerNumber++;
-  }
+  });
 
   // Hide unused player cards
-  for (let i = playerNumber; i <= 4; i++) {
+  for (let i = playerArray.length + 1; i <= 4; i++) {
     const card = document.getElementById(`player-card-${i}`);
     if (card) card.style.display = "none";
   }
@@ -51,31 +53,30 @@ function updateTimerDisplay(seconds) {
 }
 
 // Music toggle
-let musicEnabled = false;
-document.getElementById("music-toggle-btn").addEventListener("click", () => {
-  musicEnabled = !musicEnabled;
-  const btn = document.getElementById("music-toggle-btn");
+const musicBtn = document.getElementById("music-toggle-btn");
+musicBtn.classList.add("active");
 
-  if (musicEnabled) {
-    btn.classList.add("active");
-    startGameMusic();
+musicBtn.addEventListener("click", () => {
+  const isEnabled = toggleMusic();
+
+  if (isEnabled) {
+    musicBtn.classList.add("active");
   } else {
-    btn.classList.remove("active");
-    stopGameMusic();
+    musicBtn.classList.remove("active");
   }
 });
 
-// FX toggle
-let fxEnabled = true;
-document.getElementById("fx-toggle-btn").classList.add("active");
-document.getElementById("fx-toggle-btn").addEventListener("click", () => {
-  fxEnabled = !fxEnabled;
-  const btn = document.getElementById("fx-toggle-btn");
+// FX toggle - FIXED
+const fxBtn = document.getElementById("fx-toggle-btn");
+fxBtn.classList.add("active");
 
-  if (fxEnabled) {
-    btn.classList.add("active");
+fxBtn.addEventListener("click", () => {
+  const isEnabled = toggleSFX(); // Use the global function from sound.js
+
+  if (isEnabled) {
+    fxBtn.classList.add("active");
   } else {
-    btn.classList.remove("active");
+    fxBtn.classList.remove("active");
   }
 });
 
