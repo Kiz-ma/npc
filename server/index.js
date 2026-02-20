@@ -145,7 +145,10 @@ io.on(EVENTS.CONNECT, (socket) => {
                 if (Object.keys(game.players).length === 0) {
                     LobbyManager.removeLobby(game.id);
                 } else {
-                    game.emitGameState(io);
+                    if (game.gameState === 'playing') {
+                        game.emitGameState(io);
+                    }
+
                     // USE KEY HELPER HERE
                     io.to(game.id).emit(EVENTS.LOBBY_UPDATE, game.getLobbyData());
                 }

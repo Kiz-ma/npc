@@ -76,6 +76,16 @@ class Game {
             delete this.players[socket.id];
             this.readyPlayers.delete(p.number);
             socket.leave(this.id);
+            if (this.gameState === 'starting' && Object.keys(this.players).length < 2) {
+                if (this.countdownTimer) {
+                    clearInterval(this.countdownTimer);
+                    this.countdownTimer = null;
+                }
+                this.gameState = 'lobby';
+                this.readyPlayers.clear(); // Reset ready status
+                console.log(`[${this.id}] Countdown cancelled due to insufficient players.`);
+            }
+
             return p;
         }
         return null;
