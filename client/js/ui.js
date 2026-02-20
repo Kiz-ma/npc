@@ -66,12 +66,12 @@ musicBtn.addEventListener("click", () => {
   }
 });
 
-// FX toggle - FIXED
+// FX toggle
 const fxBtn = document.getElementById("fx-toggle-btn");
 fxBtn.classList.add("active");
 
 fxBtn.addEventListener("click", () => {
-  const isEnabled = toggleSFX(); // Use the global function from sound.js
+  const isEnabled = toggleSFX(); 
 
   if (isEnabled) {
     fxBtn.classList.add("active");

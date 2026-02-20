@@ -49,9 +49,15 @@ document.getElementById("skin-next").addEventListener("click", () => {
 
 updateSkinPreview();
 
+// ===== PLAYER COLOURS =====
+const PLAYER_COLORS = {
+  0: { border: "#4488FF", glow: "0 0 10px #4488FF, 0 0 30px #0044cc" },
+  1: { border: "#FF4444", glow: "0 0 10px #FF4444, 0 0 30px #cc0000" },
+  2: { border: "#44CC44", glow: "0 0 10px #44CC44, 0 0 30px #228822" },
+  3: { border: "#FFAA00", glow: "0 0 10px #FFAA00, 0 0 30px #cc8800" },
+};
+
 // ===== COPY LINK =====
-// Store the raw lobby ID (e.g. "5AYBJZ") — never read from lobby-title text
-// to avoid picking up the "Lobby: " prefix
 let currentLobbyId = null;
 
 if (copyLinkBtn) {
@@ -75,12 +81,11 @@ if (copyLinkBtn) {
 // ===== LOBBY JOINED =====
 socket.on("LOBBY_JOINED", (data) => {
   myPlayerNumber = data.playerId || 0;
-  currentLobbyId = data.lobbyId; // raw 6-char code e.g. "5AYBJZ"
+  currentLobbyId = data.lobbyId;
   updateSkinPreview();
 });
 
 // ===== LOBBY UPDATE =====
-// Renders OTHER players (not yourself) into the 3 bottom slot cards.
 socket.on("LOBBY_UPDATE", (data) => {
   if (data.players && Array.isArray(data.players)) {
     const sorted = [...data.players].sort((a, b) => a.number - b.number);
@@ -90,12 +95,14 @@ socket.on("LOBBY_UPDATE", (data) => {
       const slotEl = document.getElementById(`lobby-slot-${i + 1}`);
       if (!slotEl) continue;
 
-      const contentEl = slotEl.querySelector(".slot-content");
-      const titleEl = slotEl.querySelector(".slot-title");
       const player = others[i];
 
       if (player) {
-        titleEl.textContent = `PLAYER ${player.number + 1}`;
+        // Active slot — apply player's colour
+        const col = PLAYER_COLORS[player.number] || PLAYER_COLORS[0];
+        slotEl.style.borderColor = col.border;
+        slotEl.style.boxShadow = col.glow;
+        slotEl.classList.remove("slot-empty");
 
         const skinSrc =
           player.skinIndex !== undefined && SKINS[player.skinIndex]
@@ -103,19 +110,36 @@ socket.on("LOBBY_UPDATE", (data) => {
             : SKINS[player.number % SKINS.length].src;
 
         const isReady = player.ready;
-        contentEl.className = "slot-content";
-        contentEl.innerHTML = `
-                    <div class="slot-player-card pnum-${player.number} ${isReady ? "ready" : "not-ready"}">
-                        <img class="slot-skin-img" src="${skinSrc}" alt="skin" />
-                        <div class="slot-info">
-                            <span class="slot-player-name">${player.name || "Joining..."}</span>
-                            <span class="slot-player-status">${isReady ? "✅ READY" : "❌ NOT READY"}</span>
-                        </div>
-                    </div>`;
+        const displayName = player.name || `PLAYER ${player.number + 1}`;
+        const skinBg =
+          ["#1a3060", "#3d1010", "#1a3a1a", "#3d2e00"][player.number] ||
+          "#1a1a2e";
+
+        slotEl.innerHTML = `
+          <span class="slot-title" style="color:${col.border}; text-shadow: 0 0 8px ${col.border};">
+            ${displayName}
+          </span>
+          <div class="slot-skin-preview" style="background:${skinBg}; border-color:${col.border};">
+            <img class="slot-skin-large" src="${skinSrc}" alt="skin" />
+          </div>
+          <span class="slot-player-status ${isReady ? "status-ready" : "status-not-ready"}">
+            ${isReady ? "READY" : "NOT READY"}
+          </span>`;
       } else {
-        titleEl.textContent = `PLAYER ${i + 2}`;
-        contentEl.className = "slot-content empty-slot";
-        contentEl.innerHTML = `<span class="slot-waiting">Waiting for player...</span>`;
+        // Empty slot — greyed out, no glow
+        slotEl.style.borderColor = "#444";
+        slotEl.style.boxShadow = "none";
+        slotEl.classList.add("slot-empty");
+
+        const defaultLabels = ["PLAYER 2", "PLAYER 3", "PLAYER 4"];
+        slotEl.innerHTML = `
+          <span class="slot-title" style="color:#555; text-shadow:none;">
+            ${defaultLabels[i]}
+          </span>
+          <div class="slot-skin-preview slot-skin-empty">
+            <span class="slot-waiting">Waiting...</span>
+          </div>
+          <span class="slot-player-status status-not-ready" style="opacity:0.3;"> NOT READY</span>`;
       }
     }
   }
@@ -129,7 +153,6 @@ socket.on("LOBBY_UPDATE", (data) => {
       `Players: ${data.readyCount || 0}/${data.total || 0} Ready`;
   }
 
-  // Ready button is always visible — just update text if needed
   if (!isReady) {
     document.getElementById("start-btn").textContent = "READY";
   }
@@ -146,7 +169,7 @@ document.getElementById("start-btn").addEventListener("click", () => {
     isReady = false;
   } else {
     const btn = document.getElementById("start-btn");
-    if (!btn.classList.contains("name-set")) return; // block if no name
+    if (!btn.classList.contains("name-set")) return;
     socket.emit("START_GAME");
     isReady = true;
     btn.disabled = true;
@@ -170,7 +193,6 @@ document.getElementById("set-name-btn").addEventListener("click", () => {
     document.getElementById("set-name-btn").disabled = true;
     document.getElementById("set-name-btn").textContent = "✔ " + name;
     document.getElementById("name-error").style.display = "none";
-    // Activate the ready button now that name is set
     const readyBtn = document.getElementById("start-btn");
     readyBtn.classList.add("name-set");
     readyBtn.disabled = false;
@@ -184,7 +206,6 @@ socket.on("NAME_ERROR", (msg) => {
   document.getElementById("name-input").disabled = false;
   document.getElementById("set-name-btn").disabled = false;
   document.getElementById("set-name-btn").textContent = "Set Name";
-  // Keep ready button grey since name failed
   document.getElementById("start-btn").classList.remove("name-set");
 });
 

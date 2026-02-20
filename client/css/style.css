@@ -61,7 +61,7 @@ body {
     padding: 10px;
     margin: 15px auto;
     width: 420px;
-    border-radius: 8px;
+    border-radius: 1px;
     border: 4px solid #ffffff;
     box-shadow: 
         0 0 10px #a86060,
@@ -161,7 +161,7 @@ button:hover {
 .lobby-panel {
     background: #6d6d6d;
     border: 5px solid #ffffff;
-    border-radius: 20px;
+    border-radius: 1px;
     padding: 24px;
     display: flex;
     flex-direction: column;
@@ -192,129 +192,103 @@ button:hover {
         0 0 16px #ff0000;
 }
 
-/* Individual player slot card */
+/* ===== PLAYER SLOT CARDS (BOTTOM ROW) ===== */
 .lobby-slot {
     background: #6d6d6d;
-    border: 4px solid #ffffff;
-    border-radius: 20px;
-    padding: 30px;
+    border: 4px solid #444;
+    border-radius: 1px;
+    padding: 20px 20px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    min-height: 220px;
+    gap: 12px;
+    min-height: 260px;
     background-image: url('/assets/menu/concrete.jpg');
     background-blend-mode: overlay;
-    box-shadow: 
-        0 0 10px #a86060,
-        0 0 20px #ff3333,
-        0 0 50px #b10000;
+    box-shadow: none;
+    transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
 }
 
-/* Colour-code each slot border by player number */
-#lobby-slot-1 { border-color: #FF4444; box-shadow: 0 0 10px #FF4444, 0 0 30px #cc0000; }
-#lobby-slot-2 { border-color: #44CC44; box-shadow: 0 0 10px #44CC44, 0 0 30px #228822; }
-#lobby-slot-3 { border-color: #FFAA00; box-shadow: 0 0 10px #FFAA00, 0 0 30px #cc8800; }
+/* Empty state — desaturated, no glow */
+.lobby-slot.slot-empty {
+    filter: saturate(0.3) brightness(0.7);
+}
 
+/* Slot title — player name or "PLAYER X" */
 .slot-title {
-        font-family: 'MyFont';
-    src: url('/assets/font/californita-goth.ttf') format('truetype');
-    font-size: 20px;
+    font-family: 'MyFont', monospace;
+    color: #ffffff !important;
+    font-size: 32px;
     letter-spacing: 2px;
     text-transform: uppercase;
+    text-align: center;
+    width: 100%;
 }
 
-/* Slot title colour matches border */
-#lobby-slot-1 .slot-title { color: #FF4444; border-bottom-color: #FF4444; text-shadow: 0 0 8px #FF4444; }
-#lobby-slot-2 .slot-title { color: #44CC44; border-bottom-color: #44CC44; text-shadow: 0 0 8px #44CC44; }
-#lobby-slot-3 .slot-title { color: #FFAA00; border-bottom-color: #FFAA00; text-shadow: 0 0 8px #FFAA00; }
-
-.slot-content {
-    width: 100%;
-    flex: 1;
+/* Large skin preview image box */
+.slot-skin-preview {
+    width: 160px;
+    height: 160px;
+    border-radius: 1px;
+    border: 3px solid #444;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
-.empty-slot {
-    border: 2px dashed #555;
-    border-radius: 8px;
-    min-height: 90px;
+.slot-skin-large {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Empty skin box */
+.slot-skin-empty {
+    background: #1a1a2e;
+    border-color: #333 !important;
 }
 
 .slot-waiting {
-        font-family: 'MyFont';
-    src: url('/assets/font/californita-goth.ttf') format('truetype');
-    font-size: 16px;
-    color: #888;
+    font-family: 'MyFont', monospace;
+    font-size: 14px;
+    color: #555;
     letter-spacing: 1px;
     text-align: center;
 }
 
-/* Filled slot: shows skin + name + status */
-.slot-player-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    background: #1e1e3a;
-    border-radius: 10px;
-    padding: 12px 14px;
-    border: 3px solid #555;
-}
-
-.slot-player-card.pnum-0 { border-color: #4488FF; }
-.slot-player-card.pnum-1 { border-color: #FF4444; }
-.slot-player-card.pnum-2 { border-color: #44CC44; }
-.slot-player-card.pnum-3 { border-color: #FFAA00; }
-
-.slot-skin-img {
-    width: 64px;
-    height: 64px;
-    border-radius: 10px;
-    object-fit: contain;
-    image-rendering: pixelated;
-    flex-shrink: 0;
-    padding: 4px;
-}
-
-.slot-player-card.pnum-0 .slot-skin-img { background: #1a3060; }
-.slot-player-card.pnum-1 .slot-skin-img { background: #3d1010; }
-.slot-player-card.pnum-2 .slot-skin-img { background: #1a3a1a; }
-.slot-player-card.pnum-3 .slot-skin-img { background: #3d2e00; }
-
-.slot-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.slot-player-name {
-       font-family: 'MyFont';
-    src: url('/assets/font/californita-goth.ttf') format('truetype');
-    font-weight: bold;
-    font-size: 18px;
-    color: #ffffff;
-    text-shadow: 0 0 6px #ff3333;
-}
-
+/* Ready / not ready status at the bottom */
 .slot-player-status {
-        font-family: 'MyFont';
-    src: url('/assets/font/californita-goth.ttf') format('truetype');
-    font-size: 14px;
-    color: #aaa;
+    font-family: 'MyFont', monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: auto;
 }
 
-.slot-player-card.ready .slot-player-status { color: #4CAF50; text-shadow: 0 0 6px #4CAF50; }
-.slot-player-card.not-ready .slot-player-status { color: #f44336; }
+.status-ready {
+    color: #ffffff;
+    font-size: 25px;
+    text-shadow: 0 0 8px #00ff08;
+}
+
+.status-not-ready {
+    color: #ffffff;
+    font-size: 25px;
+    text-shadow: 0 0 8px #ff0000;
+}
 
 /* ===== SKIN SELECTOR (LEFT) ===== */
 #lobby-skin-panel {
-    border-color: #4488FF;
+    border-color: #ffffff;
     min-width: 360px;
     min-height: 420px;
-    box-shadow: 0 0 10px #4488FF, 0 0 30px #0044cc;
+    box-shadow:
+        0 0 10px #a86060,
+        0 0 20px #ff3333,
+        0 0 50px #b10000;
 }
 
 #skin-preview-box {
@@ -328,8 +302,8 @@ button:hover {
 #skin-preview-container {
     width: 200px;
     height: 200px;
-    border: 4px solid #4488FF;
-    border-radius: 14px;
+    border: 4px solid #ff4444;
+    border-radius: 1px;
     overflow: hidden;
     background: #1e1e40;
     display: flex;
@@ -338,12 +312,12 @@ button:hover {
     transition: border-color 0.3s, background 0.3s;
     flex-shrink: 0;
 }
-
+    
 /* Color tinted backgrounds per player slot */
-#skin-preview-container.color-1 { background: #1a3060; border-color: #4488FF; }
-#skin-preview-container.color-2 { background: #3d1010; border-color: #FF4444; }
-#skin-preview-container.color-3 { background: #1a3a1a; border-color: #44CC44; }
-#skin-preview-container.color-4 { background: #3d2e00; border-color: #FFAA00; }
+#skin-preview-container.color-1 { background: #1a3060; border-color: #4488FF; box-shadow: 0 0 10px #7db8d3, 0 0 20px #00b7ff, 0 0 50px #0070b1; }
+#skin-preview-container.color-2 { background: #3d1010; border-color: #FF4444; box-shadow: 0 0 10px #a86060, 0 0 20px #ff3333, 0 0 50px #b10000;}
+#skin-preview-container.color-3 { background: #1a3a1a; border-color: #44CC44; box-shadow: 0 0 10px #55a55c, 0 0 20px #00ff0d, 0 0 50px #0da100;}
+#skin-preview-container.color-4 { background: #bd900a; border-color: #FFAA00; box-shadow: 0 0 10px #c4b459, 0 0 20px #ffd900, 0 0 50px #c7a900;}
 
 #skin-preview-img {
     width: 170px;
@@ -353,9 +327,9 @@ button:hover {
 }
 
 .skin-arrow {
-    background: #2a2a50;
-    border: 3px solid #4488FF;
-    color: #4488FF;
+    background: #502a2a;
+    border: 3px solid #ffffff;
+    color: #ff4444;
     font-size: 22px;
     width: 48px;
     height: 48px;
@@ -370,7 +344,7 @@ button:hover {
 }
 
 .skin-arrow:hover {
-    background: #4488FF;
+    background: #ff4444;
     color: #fff;
     transform: scale(1.1);
 }
@@ -378,7 +352,7 @@ button:hover {
 #skin-name-display {
         font-family: 'MyFont';
     src: url('/assets/font/californita-goth.ttf') format('truetype');
-    font-size: 16px;
+    font-size: 45px;
     color: #ffffff;
     letter-spacing: 2px;
     text-shadow: 0 0 6px #ff3333;
@@ -421,9 +395,9 @@ button:hover {
 }
 
 .lobby-copy-btn {
-    background: #2a2a50;
-    border: 2px solid #4488FF;
-    color: #4488FF;
+    background: #502a2a;
+    border: 2px solid #ffffff;
+    color: #ff4444;
     font-size: 16px;
     font-family: 'MyFont', monospace;
     padding: 10px 16px;
@@ -435,14 +409,14 @@ button:hover {
 }
 
 .lobby-copy-btn:hover {
-    background: #4488FF;
+    background: #ff4444;
     color: #fff;
-    text-shadow: 0 0 8px #fff;
+    text-shadow: 0 0 8px #ff0000;
 }
 
 .lobby-status-text {
     font-family: 'MyFont', monospace;
-    font-size: 16px;
+    font-size: 25px;
     color: #ffe2e2;
     text-align: center;
     text-shadow: 0 0 6px #ff3333;
@@ -457,7 +431,7 @@ button:hover {
 #lobby #name-input {
     width: 100%;
     margin-bottom: 8px;
-    background: #0d0d20;
+    background: #200d0d;
     border-color: #555;
     font-size: 16px;
     font-family: 'MyFont', monospace;
@@ -466,16 +440,16 @@ button:hover {
 
 #lobby #set-name-btn {
     width: 100%;
-    background: #2a2a50;
-    border: 2px solid #4488FF;
-    color: #4488FF;
+    background: #502a2a;
+    border: 2px solid #ffffff;
+    color: #ff0000;
     font-family: 'MyFont', monospace;
     font-size: 16px;
     transition: all 0.2s;
 }
 
 #lobby #set-name-btn:hover {
-    background: #4488FF;
+    background: #ff4444;
     color: #fff;
     text-shadow: 0 0 8px #fff;
 }
@@ -507,15 +481,16 @@ button:hover {
 .ready-btn.name-set {
     background: #3aad3a !important;
     color: #fff !important;
-    border-color: #2d8f2d !important;
+    border-color: #ffffff !important;
     cursor: pointer;
-    text-shadow: 0 0 10px #09ff00, 0 0 20px #15ff00;
+    
 }
 
 .ready-btn.name-set:hover {
     background: #2d8f2d !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(58, 173, 58, 0.5);
+    text-shadow: 0 0 10px #09ff00, 0 0 20px #15ff00;
 }
 
 .leave-btn {
@@ -597,7 +572,7 @@ button:hover {
     font-family: 'MyFont', monospace;
     font-weight: bold;
     font-size: 16px;
-    color: #FFD700;
+    color: #ffffff;
     text-shadow: 0 0 6px #ff3333;
 }
 
