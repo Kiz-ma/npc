@@ -1,7 +1,6 @@
 // client/js/ui.js
 // Handles UI updates for the sidebar
 
-// Update player cards in sidebar
 function updatePlayerCards(players) {
   const playerArray = Object.values(players).sort(
     (a, b) => a.number - b.number,
@@ -10,28 +9,30 @@ function updatePlayerCards(players) {
   playerArray.forEach((player, index) => {
     const cardNum = index + 1;
     const card = document.getElementById(`player-card-${cardNum}`);
-
     if (card) {
       card.style.display = "flex";
 
+      // Set skin image on avatar
+      const skinIndex =
+        player.skinIndex !== undefined ? player.skinIndex : player.number;
+      const avatar = card.querySelector(".player-avatar");
+      if (avatar) {
+        avatar.style.backgroundImage = `url('/assets/skins/skin-${skinIndex + 1}.png')`;
+        avatar.style.backgroundSize = "contain";
+        avatar.style.backgroundRepeat = "no-repeat";
+        avatar.style.backgroundPosition = "center";
+      }
+
       // Update name
       const nameEl = card.querySelector(".player-card-name");
-      nameEl.textContent = player.name || `PLAYER ${player.number + 1}`;
+      if (nameEl)
+        nameEl.textContent = player.name || `PLAYER ${player.number + 1}`;
 
-      // Update wins/score
+      // Update score
       const winsEl = card.querySelector(".player-score");
-      if (winsEl) {
-        winsEl.textContent = `Boxes: ${player.boxesDestroyed || 0}`;
-      }
+      if (winsEl) winsEl.textContent = `Boxes: ${player.boxesDestroyed || 0}`;
 
-      // Update alive/dead status
-      if (player.alive) {
-        card.classList.remove("dead");
-      } else {
-        card.classList.add("dead");
-      }
-
-      // Add player color class
+      // Player colour class and dead state
       card.className = `player-card player-${player.number + 1}`;
       if (!player.alive) card.classList.add("dead");
     }
@@ -55,10 +56,8 @@ function updateTimerDisplay(seconds) {
 // Music toggle
 const musicBtn = document.getElementById("music-toggle-btn");
 musicBtn.classList.add("active");
-
 musicBtn.addEventListener("click", () => {
   const isEnabled = toggleMusic();
-
   if (isEnabled) {
     musicBtn.classList.add("active");
   } else {
@@ -69,10 +68,8 @@ musicBtn.addEventListener("click", () => {
 // FX toggle
 const fxBtn = document.getElementById("fx-toggle-btn");
 fxBtn.classList.add("active");
-
 fxBtn.addEventListener("click", () => {
-  const isEnabled = toggleSFX(); 
-
+  const isEnabled = toggleSFX();
   if (isEnabled) {
     fxBtn.classList.add("active");
   } else {
