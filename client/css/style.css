@@ -593,20 +593,31 @@ button:hover {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+
+    background: #9e9e9e;  /* or an image: */
+    background-image: url('/assets/textures/game-background.jpg');
+    background-size: cover;
+    background-position: center;
 }
+
 
 /* ===== TOP BAR - Everything in one row ===== */
 #game-sidebar {
-    height: 130px;
+    height: 110px;
     width: 100%;
-    background: #fff;
-    border-bottom: 5px solid #000;
+    background: #6d6d6d;
+    background-image: url('/assets/menu/concrete.jpg');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    border-bottom: 4px solid #ffffff;
+    box-shadow: 0 0 10px #a86060, 0 0 20px #ff3333, 0 0 40px #b10000;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    gap: 20px;
-    padding: 15px 30px;
+    gap: 16px;
+    padding: 12px 24px;
     flex-shrink: 0;
 }
 
@@ -749,41 +760,68 @@ button:hover {
     display: grid;
     grid-template-columns: repeat(15, 50px);
     grid-template-rows: repeat(15, 50px);
-    border: 6px solid #000;
+    border: 1px solid #000;
     position: relative;
     background: #000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+     box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
     place-self: center;
 }
 
 /* ===== TILES ===== */
-.wall {
-    background-image: url('/assets/textures/soviet-block.png');
+
+.wall-outer {
+    background-image: url('/assets/textures/outer-wall.jpg');
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
+    background-color: #333;
+    box-shadow: inset -3px -3px 0px rgba(0, 0, 0, 0.6);
+}
+
+.wall {
+    background-image: url('/assets/textures/wall-texture.png');
+    background-size: cover;
+    background-position: center;
     background-color: #555;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -webkit-crisp-edges;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+    box-shadow: 4px 0px 6px rgba(0, 0, 0, 0.5);
 }
 
-.box { background-color: #a0522d; }
-.floor { background-color: #7BB661; }
-.bomb { background-color: #333; border-radius: 50%; }
+.box {
+    background-size: cover;
+    background-position: center;
+    background-color: #a0522d;
+    box-shadow: inset -3px -3px 0px rgba(0, 0, 0, 0.6);
+}
+
+.box-1 { background-image: url('/assets/textures/boxv1.png'); }
+.box-2 { background-image: url('/assets/textures/boxv2.jpg'); }
+.box-3 { background-image: url('/assets/textures/boxv3.png'); }
+
+
+.floor {
+    background-image: url('/assets/textures/grass-texture-v2(1).jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: #7BB661;
+}
+.bomb {
+    background-image: url('/assets/textures/bomb-texture.png');
+    background-size: cover;
+    background-position: center;
+}
 
 .fire {
-    background-color: #FF4500;
-    animation: fireFlicker 0.2s ease-in-out infinite;
+    background-image: url('/assets/textures/fire.gif');
+    background-size: cover;
+    background-position: center;
+    background-color: transparent;
+    mix-blend-mode: screen;
 }
 
-@keyframes fireFlicker {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
-}
 
 .powerup-bomb,
+
 .powerup-range {
     display: flex;
     justify-content: center;

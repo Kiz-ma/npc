@@ -88,6 +88,15 @@ io.on(EVENTS.CONNECT, (socket) => {
         io.to(game.id).emit(EVENTS.LOBBY_UPDATE, game.getLobbyData());
     });
 
+    socket.on("SET_SKIN", ({ skinIndex }) => {
+      const game = LobbyManager.getLobbyBySocketId(socket.id);
+      if (!game) return;
+      const player = game.players[socket.id];
+      if (!player) return;
+      player.skinIndex = skinIndex;
+      io.to(game.id).emit(EVENTS.LOBBY_UPDATE, game.getLobbyData());
+    });
+
     socket.on(EVENTS.START_GAME, () => {
         const game = LobbyManager.getLobbyBySocketId(socket.id);
         if (!game) return;

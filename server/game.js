@@ -26,10 +26,11 @@ class Game {
 
     // Helper to format lobby data for clients
     getLobbyData() {
-        const playerList = Object.values(this.players).map(p => ({
-            name: p.name,
-            number: p.number,
-            ready: this.readyPlayers.has(p.number)
+        const playerList = Object.values(this.players).map((p) => ({
+          name: p.name,
+          number: p.number,
+          skinIndex: p.skinIndex,
+          ready: this.readyPlayers.has(p.number),
         }));
 
         return {
@@ -48,20 +49,21 @@ class Game {
         if (playerNumber >= 4) return null;
 
         const player = {
-            id: socket.id,
-            number: playerNumber,
-            name: name || `Player ${playerNumber + 1}`,
-            row: spawnPoints[playerNumber].row,
-            col: spawnPoints[playerNumber].col,
-            x: spawnPoints[playerNumber].col,
-            y: spawnPoints[playerNumber].row,
-            hasBomb: false,
-            activeBombs: 0,
-            maxBombs: 1,
-            bombRange: 1,
-            alive: true,
-            wins: this.playerWins[playerNumber] || 0,
-            boxesDestroyed: this.playerBoxScores[playerNumber] || 0
+          id: socket.id,
+          number: playerNumber,
+          skinIndex: 0,
+          name: name || `Player ${playerNumber + 1}`,
+          row: spawnPoints[playerNumber].row,
+          col: spawnPoints[playerNumber].col,
+          x: spawnPoints[playerNumber].col,
+          y: spawnPoints[playerNumber].row,
+          hasBomb: false,
+          activeBombs: 0,
+          maxBombs: 1,
+          bombRange: 1,
+          alive: true,
+          wins: this.playerWins[playerNumber] || 0,
+          boxesDestroyed: this.playerBoxScores[playerNumber] || 0,
         };
 
         this.players[socket.id] = player;

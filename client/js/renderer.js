@@ -2,16 +2,19 @@
 
 const GRID_WIDTH = 15;
 const GRID_HEIGHT = 15;
-const CELL_SIZE = 50;
+const CELL_SIZE = 70;
 const PLAYER_SIZE = 64;
 const PLAYER_GLOW_COLORS = ["#4488FF", "#FF4444", "#44CC44", "#FFAA00"];
 
-// Player images array
 const PLAYER_IMAGES = [
   "/assets/skins/skin-1.png",
   "/assets/skins/skin-2.png",
   "/assets/skins/skin-3.png",
   "/assets/skins/skin-4.png",
+  "/assets/skins/skin-5.png",
+  "/assets/skins/skin-6.png",
+  "/assets/skins/skin-7.png",
+  "/assets/skins/skin-8.png",
 ];
 
 const boardElement = document.getElementById("game-board");
@@ -19,7 +22,6 @@ const boardElement = document.getElementById("game-board");
 let domCells = [];
 let playerElements = {};
 
-// Initialize the board
 function initBoard() {
   boardElement.style.display = "grid";
   boardElement.style.gridTemplateColumns = `repeat(${GRID_WIDTH}, ${CELL_SIZE}px)`;
@@ -43,19 +45,53 @@ function updateBoard(serverBoard) {
       const serverValue = serverBoard[y][x];
       const cell = domCells[y][x];
 
-      if (serverValue === 1) cell.className = "wall";
-      else if (serverValue === 2) cell.className = "box";
-      else if (serverValue === 3) cell.className = "bomb";
-      else if (serverValue === 4) cell.className = "fire";
-      else if (serverValue === 5) cell.className = "powerup-bomb";
-      else if (serverValue === 6) cell.className = "powerup-range";
-      else cell.className = "floor";
+      if (serverValue === 1) {
+        if (x === 0) cell.className = "wall-outer wall-outer-left";
+        else if (x === GRID_WIDTH - 1)
+          cell.className = "wall-outer wall-outer-right";
+        else if (y === 0) cell.className = "wall-outer wall-outer-top";
+        else if (y === GRID_HEIGHT - 1)
+          cell.className = "wall-outer wall-outer-bottom";
+        else cell.className = "wall";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      } else if (serverValue === 2) {
+        if (!cell.className.startsWith("box")) {
+          const variant = Math.floor(Math.random() * 3) + 1;
+          cell.className = "box box-" + variant;
+        }
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      } else if (serverValue === 3) {
+        cell.className = "bomb";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      } else if (serverValue === 4) {
+        cell.className = "fire";
+        if (!cell.querySelector("img")) {
+          const img = document.createElement("img");
+          img.src = "/assets/textures/fire.gif?t=" + Date.now();
+          img.style.cssText = "width:100%;height:100%;object-fit:cover;";
+          cell.appendChild(img);
+        }
+      } else if (serverValue === 5) {
+        cell.className = "powerup-bomb";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      } else if (serverValue === 6) {
+        cell.className = "powerup-range";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      } else {
+        cell.className = "floor";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
+      }
     }
   }
 }
 
 function updatePlayers(serverPlayers) {
-  // Remove players that are no longer in the server data
   for (const id in playerElements) {
     if (!serverPlayers[id]) {
       playerElements[id].remove();
@@ -68,32 +104,32 @@ function updatePlayers(serverPlayers) {
 
     if (!playerElements[playerId]) {
       const playerDiv = document.createElement("div");
-
-      playerDiv.className = `player player-${serverPlayer.number}`;
+      playerDiv.className = "player player-" + serverPlayer.number;
       playerDiv.style.position = "absolute";
-      playerDiv.style.width = `${PLAYER_SIZE}px`;
-      playerDiv.style.height = `${PLAYER_SIZE}px`;
+      playerDiv.style.width = PLAYER_SIZE + "px";
+      playerDiv.style.height = PLAYER_SIZE + "px";
       playerDiv.style.transition = "transform 0.15s linear";
-      playerDiv.style.zIndex = "10"; // Make sure players are above tiles
+      playerDiv.style.zIndex = "10";
 
-      // Get player's glow color
       const glowColor = PLAYER_GLOW_COLORS[serverPlayer.number] || "#FFD700";
+      const skinIndex =
+        serverPlayer.skinIndex !== undefined
+          ? serverPlayer.skinIndex
+          : serverPlayer.number;
 
-      // Use PNG image - BIGGER SIZE
-      playerDiv.style.backgroundImage = `url('${PLAYER_IMAGES[serverPlayer.number]}')`;
-      playerDiv.style.backgroundSize = "cover"; // Changed from "contain"
+      playerDiv.style.backgroundImage =
+        "url('" + PLAYER_IMAGES[skinIndex] + "')";
+      playerDiv.style.backgroundSize = "cover";
       playerDiv.style.backgroundPosition = "center";
       playerDiv.style.backgroundRepeat = "no-repeat";
-      // Crisp rendering for pixel art
       playerDiv.style.imageRendering = "pixelated";
-      playerDiv.style.imageRendering = "-moz-crisp-edges";
-      playerDiv.style.imageRendering = "-webkit-optimize-contrast";
-      playerDiv.style.imageRendering = "crisp-edges";
-      playerDiv.style.msInterpolationMode = "nearest-neighbor";
-      // Apply colored glow
-      playerDiv.style.filter = `drop-shadow(0 0 12px ${glowColor}) drop-shadow(0 0 8px ${glowColor})`;
+      playerDiv.style.filter =
+        "drop-shadow(0 0 12px " +
+        glowColor +
+        ") drop-shadow(0 0 8px " +
+        glowColor +
+        ")";
 
-      // Name label
       const nameLabel = document.createElement("span");
       nameLabel.className = "player-name";
       nameLabel.textContent =
@@ -106,11 +142,13 @@ function updatePlayers(serverPlayers) {
       nameLabel.style.fontWeight = "bold";
       nameLabel.style.color = "#fff";
       nameLabel.style.whiteSpace = "nowrap";
-      nameLabel.style.textShadow = `0 0 8px ${glowColor}, 2px 2px 4px #000`;
+      nameLabel.style.textShadow =
+        "0 0 8px " + glowColor + ", 2px 2px 4px #000";
       nameLabel.style.padding = "4px 12px";
-      nameLabel.style.background = `linear-gradient(to bottom, ${glowColor}66, ${glowColor}44)`;
+      nameLabel.style.background =
+        "linear-gradient(to bottom, " + glowColor + "66, " + glowColor + "44)";
       nameLabel.style.borderRadius = "8px";
-      nameLabel.style.border = `2px solid ${glowColor}`;
+      nameLabel.style.border = "2px solid " + glowColor;
       playerDiv.appendChild(nameLabel);
 
       boardElement.appendChild(playerDiv);
@@ -118,13 +156,12 @@ function updatePlayers(serverPlayers) {
     }
 
     const pElement = playerElements[playerId];
-
-
     const offset = (PLAYER_SIZE - CELL_SIZE) / 2;
     const pixelX = serverPlayer.x * CELL_SIZE - offset;
     const pixelY = serverPlayer.y * CELL_SIZE - offset;
 
-    pElement.style.transform = `translate3d(${pixelX}px, ${pixelY}px, 0)`;
+    pElement.style.transform =
+      "translate3d(" + pixelX + "px, " + pixelY + "px, 0)";
     pElement.style.display = serverPlayer.alive ? "block" : "none";
   }
 }
