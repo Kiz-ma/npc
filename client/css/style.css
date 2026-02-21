@@ -820,20 +820,35 @@ button:hover {
 }
 
 
-.powerup-bomb,
-
-.powerup-range {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 5px;
-    font-size: 20px;
+@keyframes powerupPulse {
+    0%, 100% { filter: drop-shadow(0 0 6px #9370DB) drop-shadow(0 0 12px #9370DB); }
+    50%       { filter: drop-shadow(0 0 12px #9370DB) drop-shadow(0 0 24px #9370DB); }
 }
 
-.powerup-bomb { background-color: #9370DB; }
-.powerup-bomb::after { content: '💣'; }
-.powerup-range { background-color: #1E90FF; }
-.powerup-range::after { content: '💥'; }
+@keyframes powerupPulseBlue {
+    0%, 100% { filter: drop-shadow(0 0 6px #1E90FF) drop-shadow(0 0 12px #1E90FF); }
+    50%       { filter: drop-shadow(0 0 12px #1E90FF) drop-shadow(0 0 24px #1E90FF); }
+}
+
+
+.powerup-bomb {
+    background-image: url('/assets/textures/powerup-texture.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    animation: powerupPulse 1.2s ease-in-out infinite;
+}
+
+.powerup-range {
+    background-image: url('/assets/textures/powerup-range-texture.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    animation: powerupPulseBlue 1.2s ease-in-out infinite;
+}
+.powerup-range::after { content: ''; }
 
 /* Players */
 .player {
