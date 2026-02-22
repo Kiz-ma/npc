@@ -2,8 +2,8 @@
 
 const GRID_WIDTH = 15;
 const GRID_HEIGHT = 15;
-const CELL_SIZE = 70;
-const PLAYER_SIZE = 64;
+const CELL_SIZE = 60;
+const PLAYER_SIZE = 75;
 const PLAYER_GLOW_COLORS = ["#4488FF", "#FF4444", "#44CC44", "#FFAA00"];
 
 const PLAYER_IMAGES = [
@@ -63,23 +63,19 @@ function updateBoard(serverBoard) {
         const img = cell.querySelector("img");
         if (img) img.remove();
       } else if (serverValue === 3) {
-        cell.className = "bomb";
+        cell.className = "floor bomb";
         const img = cell.querySelector("img");
         if (img) img.remove();
       } else if (serverValue === 4) {
-        cell.className = "fire";
-        if (!cell.querySelector("img")) {
-          const img = document.createElement("img");
-          img.src = "/assets/textures/fire.gif?t=" + Date.now();
-          img.style.cssText = "width:100%;height:100%;object-fit:cover;";
-          cell.appendChild(img);
-        }
+        cell.className = "floor fire";
+        const img = cell.querySelector("img");
+        if (img) img.remove();
       } else if (serverValue === 5) {
-        cell.className = "powerup-bomb";
+        cell.className = "floor powerup-bomb";
         const img = cell.querySelector("img");
         if (img) img.remove();
       } else if (serverValue === 6) {
-        cell.className = "powerup-range";
+        cell.className = "floor powerup-range";
         const img = cell.querySelector("img");
         if (img) img.remove();
       } else {
