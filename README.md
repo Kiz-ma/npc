@@ -72,6 +72,4 @@ To play online, a cloudflare tunnel link will be sent in the code review group c
 ## Bonus Functionality
 
 - **Dynamic Lobby Scaling**: Supports up to 4 players per lobby with individual colors and spawn points.
-- **Smart Respantom Logic**: Bombs can trigger chain reactions if they overlap in range.
-- **Mobile Responsive Layout**: CSS optimizations for different screen sizes and orientations.
 - **Persistent Wins**: Players can choose to "Play Again" after a match to maintain their win count and lobby membership.
