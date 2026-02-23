@@ -29,7 +29,6 @@ body {
     display: none;
 }
 
-/* Show main menu on load */
 #main-menu {
     display: block;
 }
@@ -43,7 +42,6 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     background-image: url('/assets/menu/compressed-menu-background.gif'); 
     background-size: cover;
     background-position: center;
@@ -60,7 +58,7 @@ body {
     background: #6d6d6d;
     padding: 10px;
     margin: 15px auto;
-    width: 420px;
+    width: 300px;
     border-radius: 1px;
     border: 4px solid #ffffff;
     box-shadow: 
@@ -72,7 +70,7 @@ body {
 }
 
 .menu-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: #ffe2e2;
     font-size: 40px;
     text-shadow: 
@@ -121,7 +119,7 @@ button:hover {
     margin-top: 20px;
 }
 
-/* ===== LOBBY - NEW LAYOUT ===== */
+/* ===== LOBBY ===== */
 #lobby {
     width: 100vw;
     height: 100vh;
@@ -138,7 +136,6 @@ button:hover {
     overflow: auto;
 }
 
-/* TOP ROW: skin selector + center panel, side by side */
 #lobby-top-row {
     display: flex;
     flex-direction: row;
@@ -148,7 +145,6 @@ button:hover {
     align-items: flex-start;
 }
 
-/* BOTTOM ROW: 3 equal player slot cards */
 #lobby-slots-row {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -192,7 +188,7 @@ button:hover {
         0 0 16px #ff0000;
 }
 
-/* ===== PLAYER SLOT CARDS (BOTTOM ROW) ===== */
+/* ===== PLAYER SLOT CARDS ===== */
 .lobby-slot {
     background: #6d6d6d;
     border: 4px solid #444;
@@ -209,12 +205,10 @@ button:hover {
     transition: border-color 0.3s, box-shadow 0.3s, filter 0.3s;
 }
 
-/* Empty state — desaturated, no glow */
 .lobby-slot.slot-empty {
     filter: saturate(0.3) brightness(0.7);
 }
 
-/* Slot title — player name or "PLAYER X" */
 .slot-title {
     font-family: 'MyFont', monospace;
     color: #ffffff !important;
@@ -225,7 +219,6 @@ button:hover {
     width: 100%;
 }
 
-/* Large skin preview image box */
 .slot-skin-preview {
     width: 160px;
     height: 160px;
@@ -245,7 +238,6 @@ button:hover {
     image-rendering: pixelated;
 }
 
-/* Empty skin box */
 .slot-skin-empty {
     background: #1a1a2e;
     border-color: #333 !important;
@@ -259,7 +251,6 @@ button:hover {
     text-align: center;
 }
 
-/* Ready / not ready status at the bottom */
 .slot-player-status {
     font-family: 'MyFont', monospace;
     font-size: 16px;
@@ -280,7 +271,7 @@ button:hover {
     text-shadow: 0 0 8px #ff0000;
 }
 
-/* ===== SKIN SELECTOR (LEFT) ===== */
+/* ===== SKIN SELECTOR ===== */
 #lobby-skin-panel {
     border-color: #ffffff;
     min-width: 360px;
@@ -312,12 +303,11 @@ button:hover {
     transition: border-color 0.3s, background 0.3s;
     flex-shrink: 0;
 }
-    
-/* Color tinted backgrounds per player slot */
+
 #skin-preview-container.color-1 { background: #1a3060; border-color: #4488FF; box-shadow: 0 0 10px #7db8d3, 0 0 20px #00b7ff, 0 0 50px #0070b1; }
-#skin-preview-container.color-2 { background: #3d1010; border-color: #FF4444; box-shadow: 0 0 10px #a86060, 0 0 20px #ff3333, 0 0 50px #b10000;}
-#skin-preview-container.color-3 { background: #1a3a1a; border-color: #44CC44; box-shadow: 0 0 10px #55a55c, 0 0 20px #00ff0d, 0 0 50px #0da100;}
-#skin-preview-container.color-4 { background: #bd900a; border-color: #FFAA00; box-shadow: 0 0 10px #c4b459, 0 0 20px #ffd900, 0 0 50px #c7a900;}
+#skin-preview-container.color-2 { background: #3d1010; border-color: #FF4444; box-shadow: 0 0 10px #a86060, 0 0 20px #ff3333, 0 0 50px #b10000; }
+#skin-preview-container.color-3 { background: #1a3a1a; border-color: #44CC44; box-shadow: 0 0 10px #55a55c, 0 0 20px #00ff0d, 0 0 50px #0da100; }
+#skin-preview-container.color-4 { background: #bd900a; border-color: #FFAA00; box-shadow: 0 0 10px #c4b459, 0 0 20px #ffd900, 0 0 50px #c7a900; }
 
 #skin-preview-img {
     width: 170px;
@@ -351,7 +341,6 @@ button:hover {
 
 #skin-name-display {
     font-family: 'MyFont';
-    src: url('/assets/font/californita-goth.ttf') format('truetype');
     font-size: 45px;
     color: #ffffff;
     letter-spacing: 2px;
@@ -422,7 +411,6 @@ button:hover {
     text-shadow: 0 0 6px #ff3333;
 }
 
-/* Name input area in lobby */
 #lobby #name-input-area {
     width: 100%;
     margin: 0;
@@ -442,7 +430,7 @@ button:hover {
     width: 100%;
     background: #502a2a;
     border: 2px solid #ffffff;
-    color: #ff0000;
+    color: #ff4444;
     font-family: 'MyFont', monospace;
     font-size: 16px;
     transition: all 0.2s;
@@ -492,23 +480,31 @@ button:hover {
     text-shadow: 0 0 10px #09ff00, 0 0 20px #15ff00;
 }
 
-.leave-btn {
-    width: 100%;
-    background: transparent !important;
-    color: #ff4444 !important;
-    border: 2px solid #ff4444 !important;
+/* Leave buttons */
+#leave-lobby-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: auto !important;
+    padding: 10px 20px;
+    background: #521919 !important;
+    color: #ffffff !important;
+    border: 2px solid #b80000 !important;
     font-size: 16px !important;
     font-family: 'MyFont', monospace;
-    margin-top: 4px;
+    z-index: 100;
 }
 
-.leave-btn:hover {
-    background: #ff4444 !important;
+#leave-lobby-btn:hover {
+    background: #b80000 !important;
     color: #fff !important;
     text-shadow: 0 0 8px #fff;
+    border: 2px solid #ffffff !important;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-/* ===== PLAYERS PANEL (RIGHT) ===== */
+/* ===== PLAYERS PANEL ===== */
 #lobby-players-panel {
     border-color: #44CC44;
     box-shadow: 0 0 10px #44CC44, 0 0 30px #228822;
@@ -536,10 +532,7 @@ button:hover {
     font-size: 14px;
 }
 
-.player-item.ready {
-    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
-}
-
+.player-item.ready { box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
 .player-item.pnum-0 { border-color: #4488FF; }
 .player-item.pnum-1 { border-color: #FF4444; }
 .player-item.pnum-2 { border-color: #44CC44; }
@@ -599,7 +592,8 @@ button:hover {
 
 /* ===== TOP BAR ===== */
 #game-sidebar {
-    height: 120px;
+    position: relative;
+    height: 160px;
     width: 100%;
     background: #6d6d6d;
     background-image: url('/assets/menu/concrete.jpg');
@@ -617,21 +611,36 @@ button:hover {
     flex-shrink: 0;
 }
 
-/* Player Cards - horizontal layout */
+#sidebar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 180px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: 
+        drop-shadow(0 0 2px #ff6600)
+        drop-shadow(0 0 7px #ff3300)
+        drop-shadow(0 0 10px #ff0000)
+        drop-shadow(0 0 12px #ff4400);
+}
+
 #sidebar-players {
     display: flex;
     flex-direction: row;
-    gap: 25px;
+    gap: 30px;
     padding: 0;
     background: transparent;
     overflow: visible;
 }
 
 .player-card {
-    background: #a0a0a0;
+    background: #303030;
     background-image: url('/assets/menu/concrete.jpg');
+    background-size: cover;
+    background-blend-mode: overlay;
     border: 5px solid #000;
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 10px 18px;
     min-width: 120px;
     text-align: center;
@@ -643,42 +652,45 @@ button:hover {
     margin: 0;
 }
 
-.player-card.dead {
-    opacity: 0.3;
-    border-color: #999;
-}
-
-.player-card.player-1 { border-color: #4488FF; background: #E3F2FD; }
-.player-card.player-2 { border-color: #FF4444; background: #FFEBEE; }
-.player-card.player-3 { border-color: #44CC44; background: #E8F5E9; }
-.player-card.player-4 { border-color: #FFAA00; background: #FFF3E0; }
+.player-card.player-1 { border-color: #4488FF; box-shadow: 0 0 10px #4488FF, 0 0 20px #0044cc; }
+.player-card.player-2 { border-color: #FF4444; box-shadow: 0 0 10px #FF4444, 0 0 20px #cc0000; }
+.player-card.player-3 { border-color: #44CC44; box-shadow: 0 0 10px #44CC44, 0 0 20px #228822; }
+.player-card.player-4 { border-color: #FFAA00; box-shadow: 0 0 10px #FFAA00, 0 0 20px #cc8800; }
 
 .player-avatar {
-    width: 55px;
-    height: 55px;
+    width: 85px;
+    height: 85px;
     border: 3px solid #000;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 32px;
-    background: #fff;
+    border-radius: 4px;
+    background: #2a2a2a;
+    background-image: none;
     flex-shrink: 0;
     image-rendering: pixelated;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: crisp-edges;
     object-fit: contain;
 }
 
-.player-card.player-1 .player-avatar { border-color: #4488FF; background: #E3F2FD; }
-.player-card.player-2 .player-avatar { border-color: #FF4444; background: #FFEBEE; }
-.player-card.player-3 .player-avatar { border-color: #44CC44; background: #E8F5E9; }
-.player-card.player-4 .player-avatar { border-color: #FFAA00; background: #FFF3E0; }
+.player-card.player-1 .player-avatar { border-color: #4488FF; background: #1a3060; }
+.player-card.player-2 .player-avatar { border-color: #FF4444; background: #3d1010; }
+.player-card.player-3 .player-avatar { border-color: #44CC44; background: #1a3a1a; }
+.player-card.player-4 .player-avatar { border-color: #FFAA00; background: #3d2e00; }
 
 .player-card-name {
-    font-size: 13px;
+    font-size: 20px;
     font-weight: bold;
-    color: #000;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.player-card.player-1 .player-card-name { text-shadow: 0 0 8px #4488FF, 0 0 16px #0044cc; }
+.player-card.player-2 .player-card-name { text-shadow: 0 0 8px #FF4444, 0 0 16px #cc0000; }
+.player-card.player-3 .player-card-name { text-shadow: 0 0 8px #44CC44, 0 0 16px #228822; }
+.player-card.player-4 .player-card-name { text-shadow: 0 0 8px #FFAA00, 0 0 16px #cc8800; }
+
+.player-card-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -690,7 +702,7 @@ button:hover {
     font-weight: bold;
 }
 
-/* Timer section */
+/* Timer */
 #sidebar-timer {
     padding: 0;
     background: transparent;
@@ -702,19 +714,19 @@ button:hover {
 .timer-label { display: none; }
 
 #game-timer-display {
-    font-size: 48px;
+    font-size: 55px;
     font-weight: bold;
-    color: #000;
-    border: 5px solid #000;
+    color: #000000;
+    border: 5px solid #ffa5a5;
     border-radius: 10px;
     padding: 10px 25px;
-    background: #f5f5f5;
+    background: #ffa5a5;
     min-width: 160px;
     text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 10px #ff0000, 0 0 30px #cc0000;
 }
 
-/* Controls section */
+/* Controls */
 #sidebar-controls {
     display: flex;
     flex-direction: row;
@@ -727,29 +739,81 @@ button:hover {
 .control-btn {
     width: auto;
     min-width: 90px;
-    padding: 14px 22px;
+    padding: 25px 30px;
     margin: 0;
-    background: #eee;
-    color: #000;
-    border: 5px solid #000;
-    border-radius: 10px;
+    background: #6d6d6d;
+    background-image: url('/assets/menu/concrete.jpg');
+    background-size: cover;
+    background-blend-mode: overlay;
+    color: #ffe2e2;
+    border: 4px solid #ffffff;
+    border-radius: 4px;
     font-weight: bold;
-    font-size: 18px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 25px;
+    font-family: 'MyFont', monospace;
+    box-shadow:
+        0 0 6px #a86060,
+        0 0 14px #ff3333,
+        0 0 28px #b10000;
     cursor: pointer;
     transition: all 0.2s;
+
 }
 
 .control-btn:hover {
-    background: #ddd;
+    background: #ff0000;
+    background-blend-mode: overlay;
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 0 10px #a86060,
+        0 0 20px #ff3333,
+        0 0 50px #b10000;
+    text-shadow:
+        0 0 8px #ff3333,
+        0 0 16px #ff0000;
 }
 
-.control-btn.active { background: #4CAF50; color: #fff; }
+.control-btn.active {
+    background: #00cc00;
+    background-blend-mode: overlay;
+    color: #caffca;
+    border-color: #ffffff;
+    box-shadow:
+        0 0 6px #44aa44,
+        0 0 14px #00cc00,
+        0 0 28px #006600;
 
-.quit-btn { background: #ff4444 !important; color: #fff !important; }
-.quit-btn:hover { background: #cc0000 !important; }
+}
+
+.control-btn.active:hover {
+    box-shadow:
+        0 0 10px #44aa44,
+        0 0 20px #00cc00,
+        0 0 50px #006600;
+            text-shadow:
+        0 0 4px #008a0b,
+        0 0 10px #186600;
+}
+
+.quit-btn {
+    color: #ffcccc !important;
+    background: red !important;
+    box-shadow:
+        0 0 8px #cc0000,
+        0 0 18px #ff0000,
+        0 0 36px #990000 !important;
+    text-shadow:
+        0 0 6px #ff3333,
+        0 0 12px #ff0000 !important;
+}
+
+.quit-btn:hover {
+    box-shadow:
+        0 0 12px #cc0000,
+        0 0 26px #ff0000,
+        0 0 54px #990000 !important;
+}
 
 /* ===== GAME BOARD ===== */
 #game-board {
@@ -802,7 +866,7 @@ button:hover {
     background-color: #7BB661;
 }
 
-/* ===== TILE OVERLAYS (bomb, fire, powerups) =====*/
+/* ===== TILE OVERLAYS ===== */
 
 .bomb,
 .fire,
@@ -811,7 +875,6 @@ button:hover {
     position: relative;
 }
 
-/* Bomb flicker */
 @keyframes bombFlicker {
     0%   { transform: scale(1.00); filter: drop-shadow(0 0 4px #ff6600) drop-shadow(0 0 8px #ff3300); }
     20%  { transform: scale(1.04); filter: drop-shadow(0 0 8px #ff9900) drop-shadow(0 0 14px #ff4400); }
@@ -832,67 +895,60 @@ button:hover {
     animation: bombFlicker 0.6s ease-in-out infinite;
 }
 
-/* Fire — dark shadow pool at base for grounded depth */
 .fire::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 90%, rgba(0,0,0,0.6) 0%, transparent 65%);
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 40%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.7) 0%, transparent 70%);
     z-index: 1;
     pointer-events: none;
 }
 
-/* Fire CSS flicker — consistent every time, not dependent on gif timing */
-@keyframes fireFlicker {
-    0%   { opacity: 1;    transform: scaleY(1.00) scaleX(1.00); filter: drop-shadow(0 0 6px #ff4400)  drop-shadow(0 0 14px #ff2200); }
-    15%  { opacity: 0.92; transform: scaleY(1.04) scaleX(0.97); filter: drop-shadow(0 0 10px #ff6600) drop-shadow(0 0 20px #ff3300); }
-    30%  { opacity: 1;    transform: scaleY(0.97) scaleX(1.02); filter: drop-shadow(0 0 5px #ff3300)  drop-shadow(0 0 10px #cc1100); }
-    50%  { opacity: 0.88; transform: scaleY(1.06) scaleX(0.96); filter: drop-shadow(0 0 12px #ffaa00) drop-shadow(0 0 24px #ff4400); }
-    70%  { opacity: 1;    transform: scaleY(0.98) scaleX(1.03); filter: drop-shadow(0 0 7px #ff5500)  drop-shadow(0 0 14px #cc2200); }
-    85%  { opacity: 0.94; transform: scaleY(1.03) scaleX(0.98); filter: drop-shadow(0 0 9px #ff6600)  drop-shadow(0 0 18px #ff3300); }
-    100% { opacity: 1;    transform: scaleY(1.00) scaleX(1.00); filter: drop-shadow(0 0 6px #ff4400)  drop-shadow(0 0 14px #ff2200); }
+@keyframes fireCoreFlicker {
+    0%   { transform: scaleY(1.00) scaleX(1.00) translateY(0px);   opacity: 1;    filter: drop-shadow(0 0 8px #ff4400)  drop-shadow(0 0 16px #ff2200) drop-shadow(0 0 4px #ffaa00); }
+    12%  { transform: scaleY(1.05) scaleX(0.96) translateY(-2px);  opacity: 0.93; filter: drop-shadow(0 0 12px #ff6600) drop-shadow(0 0 22px #ff3300) drop-shadow(0 0 6px #ffcc00); }
+    28%  { transform: scaleY(0.96) scaleX(1.03) translateY(1px);   opacity: 1;    filter: drop-shadow(0 0 6px #ff3300)  drop-shadow(0 0 12px #cc1100) drop-shadow(0 0 3px #ff8800); }
+    45%  { transform: scaleY(1.08) scaleX(0.94) translateY(-3px);  opacity: 0.87; filter: drop-shadow(0 0 14px #ffaa00) drop-shadow(0 0 26px #ff4400) drop-shadow(0 0 8px #ffdd00); }
+    60%  { transform: scaleY(0.97) scaleX(1.04) translateY(0px);   opacity: 1;    filter: drop-shadow(0 0 7px #ff5500)  drop-shadow(0 0 14px #cc2200) drop-shadow(0 0 4px #ff9900); }
+    78%  { transform: scaleY(1.04) scaleX(0.97) translateY(-1px);  opacity: 0.95; filter: drop-shadow(0 0 10px #ff6600) drop-shadow(0 0 20px #ff3300) drop-shadow(0 0 5px #ffbb00); }
+    100% { transform: scaleY(1.00) scaleX(1.00) translateY(0px);   opacity: 1;    filter: drop-shadow(0 0 8px #ff4400)  drop-shadow(0 0 16px #ff2200) drop-shadow(0 0 4px #ffaa00); }
 }
 
 .fire::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background-image: url('/assets/textures/fire.gif');
-    background-size: cover;
-    background-position: center;
-    mix-blend-mode: screen;
-    animation: fireFlicker 0.45s ease-in-out infinite;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 85%;
+    background: radial-gradient(
+        ellipse at 50% 100%,
+        #ffee00 0%,
+        #ffaa00 18%,
+        #ff5500 38%,
+        #cc1100 60%,
+        rgba(100, 0, 0, 0.4) 80%,
+        transparent 100%
+    );
     transform-origin: center bottom;
+    animation: fireCoreFlicker 0.4s ease-in-out infinite;
     z-index: 2;
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
 }
 
-/* ===== POWERUP ANIMATIONS ===== */
-
-/* Subtle scale + glow pulse — purple for bomb powerup */
 @keyframes powerupPulse {
-    0%, 100% {
-        transform: scale(1.00);
-        filter: drop-shadow(0 0 4px #9370DB) drop-shadow(0 0 8px #7b5ea7);
-    }
-    50% {
-        transform: scale(1.06);
-        filter: drop-shadow(0 0 8px #b090ff) drop-shadow(0 0 16px #9370DB);
-    }
+    0%, 100% { transform: scale(1.00); filter: drop-shadow(0 0 4px #9370DB) drop-shadow(0 0 8px #7b5ea7); }
+    50%       { transform: scale(1.06); filter: drop-shadow(0 0 8px #b090ff) drop-shadow(0 0 16px #9370DB); }
 }
 
-/* Subtle scale + glow pulse — blue for range powerup */
 @keyframes powerupPulseBlue {
-    0%, 100% {
-        transform: scale(1.00);
-        filter: drop-shadow(0 0 4px #1E90FF) drop-shadow(0 0 8px #0066cc);
-    }
-    50% {
-        transform: scale(1.06);
-        filter: drop-shadow(0 0 8px #66b8ff) drop-shadow(0 0 16px #1E90FF);
-    }
+    0%, 100% { transform: scale(1.00); filter: drop-shadow(0 0 4px #1E90FF) drop-shadow(0 0 8px #0066cc); }
+    50%       { transform: scale(1.06); filter: drop-shadow(0 0 8px #66b8ff) drop-shadow(0 0 16px #1E90FF); }
 }
 
-/* Bomb powerup */
 .powerup-bomb::after {
     content: '';
     position: absolute;
@@ -904,7 +960,6 @@ button:hover {
     animation: powerupPulse 1.4s ease-in-out infinite;
 }
 
-/* Range powerup */
 .powerup-range::after {
     content: '';
     position: absolute;
@@ -964,7 +1019,7 @@ button:hover {
 
 #pause-overlay h2 {
     font-size: 48px;
-    color: #FFD700;
+    color: #ff0000;
     margin-bottom: 20px;
 }
 
