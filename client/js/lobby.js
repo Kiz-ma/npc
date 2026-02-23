@@ -151,8 +151,14 @@ socket.on("LOBBY_UPDATE", (data) => {
       `Players: ${data.readyCount || 0}/${data.total || 0} Ready`;
   }
 
-  if (!isReady) {
-    document.getElementById("start-btn").textContent = "READY";
+  if (!isReady && data.gameState === 'lobby') {
+    const startBtn = document.getElementById("start-btn");
+    // Only reset to READY if we are actually in the lobby state
+    // and not currently in a countdown.
+    if (!data.countdown) {
+      startBtn.textContent = "READY";
+      startBtn.disabled = !startBtn.classList.contains("name-set");
+    }
   }
 });
 

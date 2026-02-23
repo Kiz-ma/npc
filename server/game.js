@@ -14,6 +14,7 @@ class Game {
         this.gameState = 'lobby';
         this.readyPlayers = new Set();
         this.countdownTimer = null;
+        this.lastCountdown = null;
 
         this.gamePaused = false;
         this.pausedBy = null;
@@ -27,10 +28,10 @@ class Game {
     // Helper to format lobby data for clients
     getLobbyData() {
         const playerList = Object.values(this.players).map((p) => ({
-          name: p.name,
-          number: p.number,
-          skinIndex: p.skinIndex,
-          ready: this.readyPlayers.has(p.number),
+            name: p.name,
+            number: p.number,
+            skinIndex: p.skinIndex,
+            ready: this.readyPlayers.has(p.number),
         }));
 
         return {
@@ -38,7 +39,8 @@ class Game {
             total: Object.keys(this.players).length,
             needed: 2,
             readyCount: this.readyPlayers.size,
-            countdown: this.lastCountdown
+            countdown: this.lastCountdown || undefined,
+            gameState: this.gameState
         };
     }
 
@@ -49,21 +51,21 @@ class Game {
         if (playerNumber >= 4) return null;
 
         const player = {
-          id: socket.id,
-          number: playerNumber,
-          skinIndex: 0,
-          name: name || `Player ${playerNumber + 1}`,
-          row: spawnPoints[playerNumber].row,
-          col: spawnPoints[playerNumber].col,
-          x: spawnPoints[playerNumber].col,
-          y: spawnPoints[playerNumber].row,
-          hasBomb: false,
-          activeBombs: 0,
-          maxBombs: 1,
-          bombRange: 1,
-          alive: true,
-          wins: this.playerWins[playerNumber] || 0,
-          boxesDestroyed: this.playerBoxScores[playerNumber] || 0,
+            id: socket.id,
+            number: playerNumber,
+            skinIndex: 0,
+            name: name || `Player ${playerNumber + 1}`,
+            row: spawnPoints[playerNumber].row,
+            col: spawnPoints[playerNumber].col,
+            x: spawnPoints[playerNumber].col,
+            y: spawnPoints[playerNumber].row,
+            hasBomb: false,
+            activeBombs: 0,
+            maxBombs: 1,
+            bombRange: 1,
+            alive: true,
+            wins: this.playerWins[playerNumber] || 0,
+            boxesDestroyed: this.playerBoxScores[playerNumber] || 0,
         };
 
         this.players[socket.id] = player;
@@ -107,8 +109,8 @@ class Game {
         let countdown = seconds;
 
         const broadcastUpdate = () => {
+            this.lastCountdown = countdown;
             const data = this.getLobbyData();
-            data.countdown = countdown;
             io.to(this.id).emit(EVENTS.LOBBY_UPDATE, data);
         };
 
@@ -121,6 +123,7 @@ class Game {
             if (countdown <= 0) {
                 clearInterval(this.countdownTimer);
                 this.countdownTimer = null;
+                this.lastCountdown = null;
                 this.gameState = 'playing';
                 this.gameStartTime = Date.now();
                 console.log(`Game ${this.id} started!`);
@@ -133,6 +136,7 @@ class Game {
         this.grid = createGrid();
         this.gameState = 'lobby';
         this.readyPlayers.clear();
+        this.lastCountdown = null;
         this.gamePaused = false;
         this.gameStartTime = null;
 
