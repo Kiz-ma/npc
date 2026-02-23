@@ -98,6 +98,7 @@ socket.on("LOBBY_UPDATE", (data) => {
       const player = others[i];
 
       if (player) {
+        // Active slot — apply player's colour
         const col = PLAYER_COLORS[player.number] || PLAYER_COLORS[0];
         slotEl.style.borderColor = col.border;
         slotEl.style.boxShadow = col.glow;
@@ -125,6 +126,7 @@ socket.on("LOBBY_UPDATE", (data) => {
             ${isReady ? "READY" : "NOT READY"}
           </span>`;
       } else {
+        // Empty slot — greyed out, no glow
         slotEl.style.borderColor = "#444";
         slotEl.style.boxShadow = "none";
         slotEl.classList.add("slot-empty");
@@ -246,12 +248,7 @@ socket.on("GAME_OVER", (data) => {
   document.getElementById("leave-btn").style.display = "block";
 });
 
-// ===== LEAVE LOBBY BUTTON (always works) =====
-document.getElementById("leave-lobby-btn").addEventListener("click", () => {
-  location.reload();
-});
-
-// ===== LEAVE GAME BUTTON (shown after game over) =====
+// ===== LEAVE BUTTON =====
 document.getElementById("leave-btn").addEventListener("click", () => {
   document.getElementById("leave-btn").style.display = "none";
   document.getElementById("start-btn").style.display = "none";
