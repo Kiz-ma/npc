@@ -28,6 +28,9 @@
 
     <!-- LOBBY -->
     <div id="lobby">
+        <!-- Leave Lobby button fixed top right -->
+        <button id="leave-lobby-btn" class="leave-btn">Leave Lobby</button>
+
         <!-- TOP ROW: Skin selector + Lobby info -->
         <div id="lobby-top-row">
 
@@ -48,7 +51,6 @@
             <div id="lobby-center-panel" class="lobby-panel">
                 <div id="lobby-code-box">
                     <span class="lobby-code-label">LOBBY:</span>
-                    <!-- lobby-title holds ONLY the raw ID (set by menu.js) -->
                     <span id="lobby-title" class="lobby-code-value">------</span>
                 </div>
                 <button id="copy-link-btn" class="lobby-copy-btn">&#128279; Copy Invite Link</button>
@@ -61,13 +63,12 @@
                 </div>
 
                 <button id="start-btn" class="ready-btn">READY</button>
-               <button id="leave-lobby-btn" class="leave-btn">Leave Lobby</button>
-               <button id="leave-btn" style="display:none;" class="leave-btn">Leave Game</button>
+                <button id="leave-btn" style="display:none;" class="leave-btn">Leave Game</button>
             </div>
 
         </div>
 
-        <!-- BOTTOM ROW: 3 fixed player slots (slot 2, 3, 4 — slot 1 is YOU) -->
+        <!-- BOTTOM ROW: 3 fixed player slots -->
         <div id="lobby-slots-row">
             <div class="lobby-slot" id="lobby-slot-1">
                 <div class="panel-title slot-title">PLAYER 2</div>
@@ -116,6 +117,9 @@
                     <div class="player-card-name">PLAYER 4</div>
                 </div>
             </div>
+
+            <!-- Centered title image -->
+            <img id="sidebar-title" src="/assets/menu/bober-title.png" alt="Bóbr Blast" />
 
             <!-- Timer -->
             <div id="sidebar-timer">

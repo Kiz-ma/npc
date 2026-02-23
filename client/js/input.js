@@ -39,7 +39,8 @@ function sendInputToServer(key) {
 
     if (typeof socket !== 'undefined') {
         if (key === 'Space') {
-            socket.emit('PLACE_BOMB');
+        playSound('bombplace');
+        socket.emit('PLACE_BOMB');
         } else {
             socket.emit('PLAYER_MOVE', { key: key });
         }
