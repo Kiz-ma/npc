@@ -2,8 +2,8 @@
 
 const GRID_WIDTH = 15;
 const GRID_HEIGHT = 15;
-const CELL_SIZE = 50;
-const PLAYER_SIZE = 65;
+const CELL_SIZE = 60;
+const PLAYER_SIZE = 75;
 const PLAYER_GLOW_COLORS = ["#4488FF", "#FF4444", "#44CC44", "#FFAA00"];
 
 const PLAYER_IMAGES = [
