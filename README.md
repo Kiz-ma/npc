@@ -22,7 +22,7 @@ Boberman is a real-time multiplayer grid-based action game built with Node.js an
   - **Win Tracking**: Keeps track of total wins across multiple rounds.
   - **Sound Effects**: Immersive audio for explosions, powerups, and menu interactions.
 
-## Playing online
+## Playing Online
 
 To play online, a cloudflare tunnel link will be sent in the code review group chat when the server is running.
 
